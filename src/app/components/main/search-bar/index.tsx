@@ -9,15 +9,15 @@ export default function SearchBar() {
   const [searchValue, setSearchValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const handleImageClick = () => {
+    inputRef.current?.focus();
+  };
+
   // TODO:추후 기능 추가 예정
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
 
     console.log(searchValue);
-  };
-
-  const handleImageClick = () => {
-    inputRef.current?.focus();
   };
 
   return (
