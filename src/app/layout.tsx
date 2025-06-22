@@ -24,8 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <DesktopHeader />
-      <body className={`${meanKorean.className} antialiased`}>{children}</body>
+      <body className={`${meanKorean.className} antialiased`}>
+        <DesktopHeader />
+        {children}
+      </body>
     </html>
   );
 }
