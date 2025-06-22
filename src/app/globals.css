@@ -37,4 +37,25 @@ body {
   .center {
     @apply items-center justify-center;
   }
+
+  .animate-pulse-fade {
+    animation: pulse-fade 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-fade {
+  0%,
+  25% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  50%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
