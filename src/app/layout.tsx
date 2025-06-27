@@ -1,5 +1,7 @@
+import Footer from "@/app/components/footer";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Provider from "./components/provider";
 import "./globals.css";
 
 import DesktopHeader from "./components/header/desktop";
@@ -25,8 +27,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${meanKorean.className} antialiased`}>
-        <DesktopHeader />
-        {children}
+        <Provider>
+          <DesktopHeader />
+          {children}
+          <Footer />
+        </Provider>
       </body>
     </html>
   );
