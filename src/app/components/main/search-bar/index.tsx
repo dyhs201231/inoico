@@ -28,15 +28,27 @@ export default function SearchBar({
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-4xl">
-      <Image
-        src="/images/search_bar.png"
-        alt="search bar"
-        width={1000}
-        height={100}
-        className="h-auto w-full cursor-pointer"
-        onClick={handleImageClick}
-      />
+    <>
+      {loadingSrc ? (
+        <div className="row center">
+          <Image
+            src={`/images/${loadingSrc}.png`}
+            alt="loading"
+            width={230}
+            height={50}
+            className="row center mt-10"
+          />
+        </div>
+      ) : (
+        <div className="relative mx-auto w-full max-w-4xl">
+          <Image
+            src="/images/search_bar.png"
+            alt="search bar"
+            width={1000}
+            height={100}
+            className="h-auto w-full cursor-pointer"
+            onClick={handleImageClick}
+          />
 
       <form
         onSubmit={handleSearch}
