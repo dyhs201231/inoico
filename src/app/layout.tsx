@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
+import DesktopHeader from "./components/header/desktop";
+
 const meanKorean = localFont({
   src: "../fonts/mean_korean.ttf",
   variable: "--font-mean-korean",
@@ -22,7 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${meanKorean.className} antialiased`}>{children}</body>
+      <body className={`${meanKorean.className} antialiased`}>
+        <DesktopHeader />
+        {children}
+      </body>
     </html>
   );
 }
