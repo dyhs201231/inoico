@@ -32,6 +32,8 @@ export default function SearchBar({
   };
 
   const handleRecorded = async () => {
+    setLoadingSrc("listening");
+
     await startRecording();
   };
 
