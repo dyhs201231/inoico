@@ -1,23 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import SearchBarButton from "../search-bar-button";
 
-export default function SearchBar() {
-  const [searchValue, setSearchValue] = useState("");
+export default function SearchBar({
+  setIsFocused,
+  searchValue,
+  setSearchValue,
+}: {
+  setIsFocused: (isFocused: boolean) => void;
+  searchValue: string;
+  setSearchValue: (searchValue: string) => void;
+}) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleImageClick = () => {
     inputRef.current?.focus();
   };
 
-  // TODO:추후 기능 추가 예정
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    console.log(searchValue);
+    setSearchValue(searchValue);
+    setIsFocused(true);
   };
 
   return (
@@ -40,6 +47,8 @@ export default function SearchBar() {
           type="text"
           value={searchValue}
           onChange={e => setSearchValue(e.target.value)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setTimeout(() => setIsFocused(false), 200)}
           placeholder="Search..."
           className="w-full border-none bg-transparent text-3xl text-gray-800 placeholder-black outline-none focus:placeholder-transparent"
         />
@@ -47,6 +56,7 @@ export default function SearchBar() {
 
       <div className="row pointer-events-none absolute bottom-10 w-[95%] justify-end gap-5">
         <SearchBarButton
+          type="button"
           src="/icons/search_audio.svg"
           width={25}
           height={22}
@@ -54,10 +64,11 @@ export default function SearchBar() {
         />
 
         <SearchBarButton
+          type="submit"
           src="/icons/search.svg"
           width={30}
           height={20}
-          onClick={() => {}}
+          onClick={e => handleSearch(e)}
         />
       </div>
     </div>

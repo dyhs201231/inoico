@@ -38,6 +38,25 @@ body {
     @apply items-center justify-center;
   }
 
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: gray transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 0.5px;
+    height: 0.5px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: gray;
+    border-radius: 0px;
+  }
+
   .animate-pulse-fade {
     animation: pulse-fade 1.2s ease-in-out infinite;
   }

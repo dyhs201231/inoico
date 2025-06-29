@@ -1,0 +1,66 @@
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+
+export default function SearchedList({
+  isSuccess,
+  searchedList,
+}: {
+  isSuccess: boolean;
+  searchedList: any[];
+}) {
+  const router = useRouter();
+
+  const handleClick = (song: any) => {
+    router.push(
+      `/search-result?title=${song.result.title}&artist=${song.result.artist_names}`
+    );
+
+    const songHistory = JSON.parse(
+      localStorage.getItem("song-history") || "[]"
+    );
+
+    if (songHistory) {
+      songHistory.push(song);
+      localStorage.setItem("song-history", JSON.stringify(songHistory));
+
+      return;
+    }
+
+    localStorage.setItem("song-history", JSON.stringify([song]));
+  };
+
+  return (
+    isSuccess &&
+    searchedList.map((song: any, index: number) => (
+      <div key={index} className="col w-full">
+        <div
+          className="row cursor-pointer items-center gap-5"
+          onClick={() => handleClick(song)}
+        >
+          <div className="relative h-12 w-12">
+            <Image
+              src={song.result.song_art_image_thumbnail_url}
+              alt="song art"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <div className="line-clamp-1 text-3xl">
+            {`${song.result.title} - ${song.result.artist_names}`}
+          </div>
+        </div>
+
+        {index !== searchedList.length - 1 && (
+          <Image
+            src="/images/search_list_line.png"
+            alt="search list line"
+            width={1000}
+            height={100}
+            className="h-auto w-full"
+          />
+        )}
+      </div>
+    ))
+  );
+}
