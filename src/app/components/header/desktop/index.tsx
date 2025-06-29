@@ -1,16 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function DesktopHeader() {
+  const router = useRouter();
   const pathname = usePathname();
   const isSearchResultPage = pathname === "/search-result";
 
   return (
     <header className="row mx-[25px] mt-[25px] items-center justify-between">
       {isSearchResultPage ? (
-        <div>
+        <div onClick={() => router.push("/")}>
           <Image
             src="/images/small_logo.png"
             alt="inoico logo"
