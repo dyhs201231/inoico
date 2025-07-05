@@ -1,9 +1,9 @@
-import Footer from "@/app/components/footer";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Provider from "./components/provider";
 import "./globals.css";
 
+import Footer from "./components/footer";
 import DesktopHeader from "./components/header/desktop";
 
 const meanKorean = localFont({

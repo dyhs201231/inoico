@@ -38,6 +38,15 @@ body {
     @apply items-center justify-center;
   }
 
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
   .custom-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: gray transparent;

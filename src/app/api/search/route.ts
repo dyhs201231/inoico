@@ -21,6 +21,16 @@ export async function GET(request: NextRequest) {
         !song.result.title.includes("(English Translation)")
     );
 
+    if (filteredResponse.length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "검색 결과가 없습니다.",
+        },
+        { status: 404 }
+      );
+    }
+
     return NextResponse.json(filteredResponse, {
       status: 200,
     });
@@ -31,7 +41,7 @@ export async function GET(request: NextRequest) {
       {
         success: false,
         message: "서버 에러가 발생했습니다.",
-        error: error instanceof Error ? error.message : "알 수 없는 에러",
+        error,
       },
       { status: 500 }
     );

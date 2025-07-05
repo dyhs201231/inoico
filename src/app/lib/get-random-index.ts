@@ -1,5 +1,5 @@
 export const getRandomIndex = (length: number) => {
-  const items = Array.from({ length }, (_, i) => i + 1);
+  const items = Array.from({ length }, (_, i) => i);
 
   const date = new Date();
   const year = date.getFullYear();

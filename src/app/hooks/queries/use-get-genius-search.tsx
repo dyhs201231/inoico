@@ -6,5 +6,6 @@ export function useGetGeniusSearch(text: string) {
     queryKey: ["geniusSearch", text],
     queryFn: async () => await getGeniusSearch(text),
     enabled: !!text && text.length > 0,
+    retry: false,
   });
 }

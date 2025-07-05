@@ -31,6 +31,7 @@ export default function SearchedList({
 
   return (
     isSuccess &&
+    searchedList.length > 0 &&
     searchedList.map((song: any, index: number) => (
       <div key={index} className="col w-full">
         <div
