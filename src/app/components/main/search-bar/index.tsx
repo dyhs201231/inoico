@@ -18,7 +18,7 @@ export default function SearchBar({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { startRecording, isLoading } = useIdentify();
+  const startRecording = useIdentify();
 
   const handleImageClick = () => {
     inputRef.current?.focus();

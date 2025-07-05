@@ -2,15 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
-interface SongInfo {
-  title: string;
-  artist: string;
-}
-
-interface IdentifyResponse {
-  title: string;
-  artists: Array<{ name: string }>;
-}
+import { IdentifyResponse, SongInfo } from "@/app/types/search-audio";
 
 export default function useIdentify() {
   const router = useRouter();
@@ -52,7 +44,9 @@ export default function useIdentify() {
     mutationFn: identifyAudio,
     onSuccess: (data: SongInfo) => {
       if (data.title && data.artist) {
-        const url = `/search-result?title=${encodeURIComponent(data.title)}&artist=${encodeURIComponent(data.artist)}`;
+        const title = encodeURIComponent(data.title);
+        const artist = encodeURIComponent(data.artist);
+        const url = `/search-result?title=${title}&artist=${artist}`;
 
         router.push(url);
       }
@@ -87,7 +81,5 @@ export default function useIdentify() {
     }, 5000);
   };
 
-  return {
-    startRecording,
-  };
+  return startRecording;
 }
