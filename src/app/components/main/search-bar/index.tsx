@@ -5,6 +5,8 @@ import { useRef } from "react";
 
 import SearchBarButton from "../search-bar-button";
 
+import useIdentify from "@/app/hooks/mutations/use-identify";
+
 export default function SearchBar({
   setIsFocused,
   searchValue,
@@ -15,6 +17,8 @@ export default function SearchBar({
   setSearchValue: (searchValue: string) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const { startRecording, isLoading } = useIdentify();
 
   const handleImageClick = () => {
     inputRef.current?.focus();
@@ -27,16 +31,34 @@ export default function SearchBar({
     setIsFocused(true);
   };
 
+  const handleRecorded = async () => {
+    await startRecording();
+  };
+
   return (
-    <div className="relative mx-auto w-full max-w-4xl">
-      <Image
-        src="/images/search_bar.png"
-        alt="search bar"
-        width={1000}
-        height={100}
-        className="h-auto w-full cursor-pointer"
-        onClick={handleImageClick}
-      />
+    <>
+      {isLoading ? (
+        <div className="row center">
+          <Image
+            src="/images/listening.png"
+            alt="loading"
+            width={230}
+            height={50}
+            className="row center mt-10"
+          />
+        </div>
+      ) : (
+        <div className="relative mx-auto w-full max-w-4xl">
+          <Image
+            src="/images/search_bar.png"
+            alt="search bar"
+            width={1000}
+            height={100}
+            className="h-auto w-full cursor-pointer"
+            onClick={handleImageClick}
+          />
+        </div>
+      )}
 
       <form
         onSubmit={handleSearch}
@@ -60,7 +82,7 @@ export default function SearchBar({
           src="/icons/search_audio.svg"
           width={25}
           height={22}
-          onClick={() => {}}
+          onClick={handleRecorded}
         />
 
         <SearchBarButton
@@ -71,6 +93,6 @@ export default function SearchBar({
           onClick={e => handleSearch(e)}
         />
       </div>
-    </div>
+    </>
   );
 }
