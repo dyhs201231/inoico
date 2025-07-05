@@ -65,14 +65,13 @@ export async function POST(req: Request) {
   try {
     const response = await axios.post(url, formData);
     const musicData = response.data.metadata?.music?.[0];
+    const releaseDate = response.data?.release_date;
     
     if (musicData) {
       return NextResponse.json({
         title: musicData.title,
         artists: musicData.artists,
-        album: musicData.album,
-        duration_ms: musicData.duration_ms,
-        played_duration: musicData.play_offset_ms
+        release_date: releaseDate,
       });
     } else {
       return NextResponse.json({ 
