@@ -34,8 +34,9 @@ function sign(signString: string, accessSecret: string) {
 
 export async function POST(req: Request) {
   if (!defaultOptions.host || !defaultOptions.access_key || !defaultOptions.access_secret) {
-    return NextResponse.json({ 
-      error: "환경변수가 설정되지 않았습니다. .env.local 파일을 확인해주세요." 
+    return NextResponse.json({
+      success: false,
+      message: "환경변수가 설정되지 않았습니다.\n.env.local 파일을 확인해주세요." 
     }, { status: 500 });
   }
 
@@ -72,18 +73,21 @@ export async function POST(req: Request) {
         title: musicData.title,
         artists: musicData.artists,
         release_date: releaseDate,
-      });
+      }, { status: 200 });
     } else {
-      return NextResponse.json({ 
-        error: "No music found in the audio sample" 
+      return NextResponse.json({
+        success: false,
+        message: "검색 결과가 없습니다." 
       }, { status: 404 });
     }
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : "unknown error";
-    
-    return NextResponse.json({ 
-      error: "An error occurred while requesting the identify API.",
-      details: errorMessage 
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: false,
+        message: "서버 에러가 발생했습니다.",
+        error,
+      },
+      { status: 500 }
+    );
   }
 }
