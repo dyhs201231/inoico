@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { identifyAudio } from "@/app/apis/acrcloud";
 
@@ -8,6 +8,7 @@ import { SongInfo } from "@/app/types/search-audio";
 
 export default function useIdentify() {
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -21,15 +22,19 @@ export default function useIdentify() {
         const artist = encodeURIComponent(data.artist);
         const url = `/search-result?title=${title}&artist=${artist}`;
 
+        setIsLoading(false);
         router.push(url);
       }
     },
     onError: () => {
       router.push("/search-no-result");
+      setIsLoading(false);
     },
   });
 
   const startRecording = async () => {
+    setIsLoading(true);
+
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
     const recorder = new MediaRecorder(stream, {
@@ -54,5 +59,5 @@ export default function useIdentify() {
     }, 5000);
   };
 
-  return startRecording;
+  return { startRecording, isLoading };
 }

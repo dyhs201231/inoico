@@ -5,7 +5,7 @@ import { useRef } from "react";
 
 import SearchBarButton from "../search-bar-button";
 
-import useIdentify from "@/app/hooks/mutations/acrcloud";
+import useIdentify from "@/app/hooks/mutations/use-identify";
 
 export default function SearchBar({
   setIsFocused,
@@ -18,7 +18,7 @@ export default function SearchBar({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const startRecording = useIdentify();
+  const { startRecording, isLoading } = useIdentify();
 
   const handleImageClick = () => {
     inputRef.current?.focus();
@@ -32,8 +32,6 @@ export default function SearchBar({
   };
 
   const handleRecorded = async () => {
-    setLoadingSrc("listening");
-
     await startRecording();
   };
 
