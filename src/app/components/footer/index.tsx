@@ -1,6 +1,6 @@
 "use client";
 
-import useGetBibleByEnglish from "@/app/hooks/mutations/microsoft";
+import useGetBibleByEnglish from "@/app/hooks/mutations/use-get-bible-by-english";
 
 export default function Footer() {
   const { type, content, jangJul, isPending, isSuccess } =
