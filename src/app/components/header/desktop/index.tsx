@@ -9,7 +9,7 @@ export default function DesktopHeader() {
   const isSearchResultPage = pathname === "/search-result";
 
   return (
-    <header className="row mx-[25px] mt-[25px] items-center justify-between">
+    <header className="row fixed top-0 right-0 left-0 mx-[25px] mt-[25px] items-center justify-between">
       {isSearchResultPage ? (
         <div onClick={() => router.push("/")}>
           <Image
