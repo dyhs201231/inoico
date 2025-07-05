@@ -2,7 +2,9 @@ import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
-import { IdentifyResponse, SongInfo } from "@/app/types/search-audio";
+import { identifyAudio } from "@/app/apis/acrcloud";
+
+import { SongInfo } from "@/app/types/search-audio";
 
 export default function useIdentify() {
   const router = useRouter();
@@ -10,35 +12,6 @@ export default function useIdentify() {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const audioChunksRef = useRef<BlobPart[]>([]);
-
-  const identifyAudio = async (audioBlob: Blob): Promise<SongInfo> => {
-    const formData = new FormData();
-    formData.append("sample", audioBlob, "sample.bin");
-    formData.append("sample_bytes", audioBlob.size.toString());
-
-    const result = await fetch("/api/identify", {
-      method: "POST",
-      body: formData,
-    });
-
-    if (!result.ok) {
-      await result.text();
-      throw new Error("음악 검색 요청 실패");
-    }
-
-    const response: IdentifyResponse = await result.json();
-
-    if (!response || !response.title || !response.artists?.length) {
-      throw new Error("음악 검색에 실패했습니다.");
-    }
-
-    const songInfo = {
-      title: response.title,
-      artist: response.artists[0].name,
-    };
-
-    return songInfo;
-  };
 
   const { mutateAsync: identify } = useMutation({
     mutationFn: identifyAudio,
