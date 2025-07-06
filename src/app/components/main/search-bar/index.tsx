@@ -37,7 +37,7 @@ export default function SearchBar({
     setSearchValue(searchValue);
     setIsFocused(true);
 
-    if (searchResults.length > 0) {
+    if (searchResults && searchResults.length > 0) {
       const { title, artist_names } = searchResults[0]?.result;
 
       router.push(
@@ -98,7 +98,6 @@ export default function SearchBar({
                 src="/icons/search.svg"
                 width={30}
                 height={20}
-                onClick={e => handleSearch(e)}
               />
             </div>
           </form>
