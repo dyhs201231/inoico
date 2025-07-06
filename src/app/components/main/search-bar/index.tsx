@@ -57,42 +57,42 @@ export default function SearchBar({
             className="h-auto w-full cursor-pointer"
             onClick={handleImageClick}
           />
+
+          <form
+            onSubmit={handleSearch}
+            className="absolute top-7 right-20 left-4 flex items-center justify-start"
+          >
+            <input
+              ref={inputRef}
+              type="text"
+              value={searchValue}
+              onChange={e => setSearchValue(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setTimeout(() => setIsFocused(false), 200)}
+              placeholder="Search..."
+              className="w-full border-none bg-transparent text-3xl text-gray-800 placeholder-black outline-none focus:placeholder-transparent"
+            />
+          </form>
+
+          <div className="row pointer-events-none absolute bottom-10 w-[95%] justify-end gap-5">
+            <SearchBarButton
+              type="button"
+              src="/icons/search_audio.svg"
+              width={25}
+              height={22}
+              onClick={handleRecorded}
+            />
+
+            <SearchBarButton
+              type="submit"
+              src="/icons/search.svg"
+              width={30}
+              height={20}
+              onClick={e => handleSearch(e)}
+            />
+          </div>
         </div>
       )}
-
-      <form
-        onSubmit={handleSearch}
-        className="absolute top-7 right-20 left-4 flex items-center justify-start"
-      >
-        <input
-          ref={inputRef}
-          type="text"
-          value={searchValue}
-          onChange={e => setSearchValue(e.target.value)}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setTimeout(() => setIsFocused(false), 200)}
-          placeholder="Search..."
-          className="w-full border-none bg-transparent text-3xl text-gray-800 placeholder-black outline-none focus:placeholder-transparent"
-        />
-      </form>
-
-      <div className="row pointer-events-none absolute bottom-10 w-[95%] justify-end gap-5">
-        <SearchBarButton
-          type="button"
-          src="/icons/search_audio.svg"
-          width={25}
-          height={22}
-          onClick={handleRecorded}
-        />
-
-        <SearchBarButton
-          type="submit"
-          src="/icons/search.svg"
-          width={30}
-          height={20}
-          onClick={e => handleSearch(e)}
-        />
-      </div>
     </>
   );
 }
