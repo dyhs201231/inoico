@@ -1,21 +1,24 @@
-"use client";
-
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useRef } from "react";
-
 import SearchBarButton from "../search-bar-button";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
+
+import { SearchResult } from "@/app/types/search";
 
 export default function SearchBar({
   setIsFocused,
   searchValue,
   setSearchValue,
+  searchResults,
 }: {
   setIsFocused: (isFocused: boolean) => void;
   searchValue: string;
   setSearchValue: (searchValue: string) => void;
+  searchResults?: SearchResult[];
 }) {
+  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const { startRecording, isLoading } = useIdentify();
@@ -24,15 +27,23 @@ export default function SearchBar({
     inputRef.current?.focus();
   };
 
+  const handleRecorded = async () => {
+    await startRecording();
+  };
+
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setSearchValue(searchValue);
     setIsFocused(true);
-  };
 
-  const handleRecorded = async () => {
-    await startRecording();
+    if (searchResults && searchResults.length > 0) {
+      const { title, artist_names } = searchResults[0]?.result;
+
+      router.push(
+        `/search-result?title=${encodeURIComponent(title)}&artist=${encodeURIComponent(artist_names as string)}`
+      );
+    }
   };
 
   return (
