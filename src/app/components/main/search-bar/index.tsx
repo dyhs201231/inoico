@@ -16,7 +16,7 @@ export default function SearchBar({
   setIsFocused: (isFocused: boolean) => void;
   searchValue: string;
   setSearchValue: (searchValue: string) => void;
-  searchResults?: SearchResult[];
+  searchResults: SearchResult[];
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -37,7 +37,7 @@ export default function SearchBar({
     setSearchValue(searchValue);
     setIsFocused(true);
 
-    if (searchResults && searchResults.length > 0) {
+    if (searchResults.length > 0) {
       const { title, artist_names } = searchResults[0]?.result;
 
       router.push(
