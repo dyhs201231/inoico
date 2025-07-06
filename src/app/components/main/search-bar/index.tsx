@@ -60,7 +60,7 @@ export default function SearchBar({
 
           <form
             onSubmit={handleSearch}
-            className="absolute top-7 right-20 left-4 flex items-center justify-start"
+            className="absolute top-7 right-20 left-4 flex w-full items-center justify-between"
           >
             <input
               ref={inputRef}
@@ -72,25 +72,25 @@ export default function SearchBar({
               placeholder="Search..."
               className="w-full border-none bg-transparent text-3xl text-gray-800 placeholder-black outline-none focus:placeholder-transparent"
             />
+
+            <div className="absolute right-14 bottom-3 flex items-center justify-end gap-7">
+              <SearchBarButton
+                type="button"
+                src="/icons/search_audio.svg"
+                width={25}
+                height={22}
+                onClick={handleRecorded}
+              />
+
+              <SearchBarButton
+                type="submit"
+                src="/icons/search.svg"
+                width={30}
+                height={20}
+                onClick={e => handleSearch(e)}
+              />
+            </div>
           </form>
-
-          <div className="row pointer-events-none absolute bottom-10 w-[95%] justify-end gap-5">
-            <SearchBarButton
-              type="button"
-              src="/icons/search_audio.svg"
-              width={25}
-              height={22}
-              onClick={handleRecorded}
-            />
-
-            <SearchBarButton
-              type="submit"
-              src="/icons/search.svg"
-              width={30}
-              height={20}
-              onClick={e => handleSearch(e)}
-            />
-          </div>
         </div>
       )}
     </>
