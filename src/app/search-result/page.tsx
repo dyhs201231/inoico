@@ -77,7 +77,7 @@ export default function SearchResultPage() {
               </div>
             </div>
 
-            <div className="col h-full overflow-y-auto">
+            <div className="col h-full gap-3 overflow-y-auto">
               <div className="row h-fit w-full justify-around max-md:flex-col max-md:items-center max-md:gap-2">
                 <div className="row center relative h-[200px] w-[200px]">
                   <Image
