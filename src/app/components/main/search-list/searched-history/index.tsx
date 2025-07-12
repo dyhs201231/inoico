@@ -1,3 +1,4 @@
+import useDarkMode from "@/app/hooks/use-darkmode";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +10,8 @@ export default function SearchedHistory({
 }) {
   const router = useRouter();
   const [songHistory, setSongHistory] = useState<any[]>([]);
+
+  const { isDarkMode } = useDarkMode();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -38,7 +41,9 @@ export default function SearchedHistory({
     <>
       {debouncedSearchValue.length === 0 && songHistory.length === 0 && (
         <div className="row center h-full w-full">
-          <div className="text-3xl">No history</div>
+          <div className="text-3xl text-gray-600 dark:text-gray-400">
+            No history
+          </div>
         </div>
       )}
 
@@ -60,14 +65,14 @@ export default function SearchedHistory({
                   />
                 </div>
 
-                <div className="line-clamp-1 text-3xl">
+                <div className="line-clamp-1 text-3xl text-gray-800 dark:text-gray-200">
                   {`${song.result.title} - ${song.result.artist_names}`}
                 </div>
               </div>
 
               <button
                 onClick={e => handleDeleteHistory(e, index)}
-                className="row center h-10 w-14 cursor-pointer pr-4 text-5xl"
+                className="row center h-10 w-14 cursor-pointer pr-4 text-5xl text-gray-600 dark:text-gray-400"
               >
                 <div className="h-fit w-fit rotate-45 leading-0">+</div>
               </button>
@@ -75,7 +80,11 @@ export default function SearchedHistory({
 
             {index !== songHistory.length - 1 && (
               <Image
-                src="/images/search_list_line.png"
+                src={
+                  isDarkMode
+                    ? "/images/dark_ver_search_list_line.png"
+                    : "/images/search_list_line.png"
+                }
                 alt="search list line"
                 width={1000}
                 height={100}

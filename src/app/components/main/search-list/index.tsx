@@ -1,3 +1,4 @@
+import useDarkMode from "@/app/hooks/use-darkmode";
 import { useDebounce } from "@/app/hooks/use-debounce";
 import { SearchResult } from "@/app/types/search";
 import { UseQueryResult } from "@tanstack/react-query";
@@ -18,6 +19,7 @@ export default function SearchList({
 }) {
   const debouncedSearchValue = useDebounce(searchValue, 300);
   const { data: searchedList, isLoading, isSuccess, isError } = searchQuery;
+  const { isDarkMode } = useDarkMode();
 
   return (
     <div
@@ -30,7 +32,11 @@ export default function SearchList({
       <div className="relative">
         <div className="relative">
           <Image
-            src="/images/search_list.png"
+            src={
+              isDarkMode
+                ? "/images/dark_ver_search_list.png"
+                : "/images/search_list.png"
+            }
             alt="search list"
             width={1000}
             height={100}
