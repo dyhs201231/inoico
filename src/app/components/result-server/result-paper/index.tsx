@@ -19,7 +19,9 @@ export default function ResultPaper({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <div className="col h-full gap-3 overflow-y-auto">{children}</div>
+        <div className="col relative h-full gap-3 overflow-y-auto">
+          {children}
+        </div>
       </div>
     </div>
   );
