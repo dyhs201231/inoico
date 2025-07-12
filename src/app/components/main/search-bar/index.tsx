@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
+
 import SearchBarButton from "../search-bar-button";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
+import useDarkMode from "@/app/hooks/use-darkmode";
 
 import { SearchResult } from "@/app/types/search";
 
@@ -22,6 +24,7 @@ export default function SearchBar({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const { startRecording, isLoading } = useIdentify();
+  const { isDarkMode } = useDarkMode();
 
   const handleImageClick = () => {
     inputRef.current?.focus();
@@ -51,7 +54,11 @@ export default function SearchBar({
       {isLoading ? (
         <div className="row center">
           <Image
-            src="/images/listening.png"
+            src={
+              isDarkMode
+                ? "/images/dark_ver_listening.png"
+                : "/images/listening.png"
+            }
             alt="loading"
             width={230}
             height={50}
@@ -61,7 +68,11 @@ export default function SearchBar({
       ) : (
         <div className="relative mx-auto w-full max-w-4xl">
           <Image
-            src="/images/search_bar.png"
+            src={
+              isDarkMode
+                ? "/images/dark_ver_search_bar.png"
+                : "/images/search_bar.png"
+            }
             alt="search bar"
             width={1000}
             height={100}

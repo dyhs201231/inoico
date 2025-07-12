@@ -2,18 +2,33 @@
 
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+
+import useDarkMode from "@/app/hooks/use-darkmode";
 
 export default function DesktopHeader() {
   const router = useRouter();
   const pathname = usePathname();
   const isSearchResultPage = pathname === "/search-result";
 
+  const [mode, setMode] = useState(false);
+  const { isDarkMode, onDarkMode } = useDarkMode();
+
+  const handleMode = () => {
+    setMode(!mode);
+    onDarkMode(!mode);
+  };
+
   return (
     <header className="row fixed top-0 right-0 left-0 mx-[25px] mt-[25px] items-center justify-between">
       {isSearchResultPage ? (
         <div onClick={() => router.push("/")}>
           <Image
-            src="/images/small_logo.png"
+            src={
+              isDarkMode
+                ? "/images/dark_ver_small_logo.png"
+                : "/images/small_logo.png"
+            }
             alt="inoico logo"
             width={110}
             height={24}
@@ -23,10 +38,13 @@ export default function DesktopHeader() {
         <div />
       )}
 
-      <div className="rounded-full bg-gray-300 p-[13px]">
+      <div
+        className={`rounded-full p-[13px] ${isDarkMode ? "" : "bg-gray-300"}`}
+        onClick={handleMode}
+      >
         <Image
-          src="/icons/darkmode.svg"
-          alt="dark mode"
+          src={isDarkMode ? "/icons/lightmode.svg" : "/icons/darkmode.svg"}
+          alt={isDarkMode ? "dark mode" : "light mode"}
           width={24}
           height={24}
         />

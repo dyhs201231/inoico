@@ -1,3 +1,4 @@
+import useDarkMode from "@/app/hooks/use-darkmode";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -11,6 +12,7 @@ export default function SearchedList({
   searchedList: SearchResult[];
 }) {
   const router = useRouter();
+  const { isDarkMode } = useDarkMode();
 
   const handleClick = (song: SearchResult) => {
     router.push(
@@ -56,7 +58,11 @@ export default function SearchedList({
 
         {index !== searchedList.length - 1 && (
           <Image
-            src="/images/search_list_line.png"
+            src={
+              isDarkMode
+                ? "/images/dark_ver_search_list_line.png"
+                : "/images/search_list_line.png"
+            }
             alt="search list line"
             width={1000}
             height={100}

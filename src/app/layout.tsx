@@ -6,6 +6,8 @@ import "./globals.css";
 import Footer from "./components/footer";
 import DesktopHeader from "./components/header/desktop";
 
+import { DarkModeProvider } from "./contexts/dark-mode/dark-mode-context";
+
 const meanKorean = localFont({
   src: "../fonts/mean_korean.ttf",
   variable: "--font-mean-korean",
@@ -27,11 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${meanKorean.className} antialiased`}>
-        <Provider>
-          <DesktopHeader />
-          {children}
-          <Footer />
-        </Provider>
+        <DarkModeProvider>
+          <Provider>
+            <DesktopHeader />
+            {children}
+            <Footer />
+          </Provider>
+        </DarkModeProvider>
       </body>
     </html>
   );
