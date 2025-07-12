@@ -1,16 +1,18 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+import { SearchResult } from "@/app/types/search";
+
 export default function SearchedList({
   isSuccess,
   searchedList,
 }: {
   isSuccess: boolean;
-  searchedList: any[];
+  searchedList: SearchResult[];
 }) {
   const router = useRouter();
 
-  const handleClick = (song: any) => {
+  const handleClick = (song: SearchResult) => {
     router.push(
       `/search-result?title=${song.result.title}&artist=${song.result.artist_names}`
     );
@@ -32,7 +34,7 @@ export default function SearchedList({
   return (
     isSuccess &&
     searchedList.length > 0 &&
-    searchedList.map((song: any, index: number) => (
+    searchedList.map((song: SearchResult, index: number) => (
       <div key={index} className="col w-full">
         <div
           className="row cursor-pointer items-center gap-5"

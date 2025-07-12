@@ -11,14 +11,10 @@ export default function SearchBarButton({
   src: string;
   width: number;
   height: number;
-  onClick: (e: any) => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
-    <button
-      type={type}
-      className="pointer-events-auto cursor-pointer"
-      onClick={onClick}
-    >
+    <button type={type} className="cursor-pointer" onClick={onClick}>
       <Image src={src} alt="search bar button" width={width} height={height} />
     </button>
   );

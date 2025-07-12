@@ -22,13 +22,11 @@ export default function useIdentify() {
         const artist = encodeURIComponent(data.artist);
         const url = `/search-result?title=${title}&artist=${artist}`;
 
-        setIsLoading(false);
         router.push(url);
       }
     },
     onError: () => {
       router.push("/search-no-result");
-      setIsLoading(false);
     },
   });
 

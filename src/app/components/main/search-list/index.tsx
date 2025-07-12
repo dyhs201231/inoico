@@ -1,5 +1,6 @@
-import { useGetGeniusSearch } from "@/app/hooks/queries/use-get-genius-search";
 import { useDebounce } from "@/app/hooks/use-debounce";
+import { SearchResult } from "@/app/types/search";
+import { UseQueryResult } from "@tanstack/react-query";
 import Image from "next/image";
 import SearchError from "./search-error";
 import SearchLoading from "./search-loading";
@@ -9,18 +10,14 @@ import SearchedList from "./searched-list";
 export default function SearchList({
   isFocused,
   searchValue,
+  searchQuery,
 }: {
   isFocused: boolean;
   searchValue: string;
+  searchQuery: UseQueryResult<SearchResult[], Error>;
 }) {
   const debouncedSearchValue = useDebounce(searchValue, 300);
-
-  const {
-    data: searchedList,
-    isLoading,
-    isSuccess,
-    isError,
-  } = useGetGeniusSearch(debouncedSearchValue);
+  const { data: searchedList, isLoading, isSuccess, isError } = searchQuery;
 
   return (
     <div
@@ -52,7 +49,10 @@ export default function SearchList({
 
             <SearchError isError={isError} />
 
-            <SearchedList isSuccess={isSuccess} searchedList={searchedList} />
+            <SearchedList
+              isSuccess={isSuccess}
+              searchedList={searchedList || []}
+            />
           </div>
         </div>
       </div>

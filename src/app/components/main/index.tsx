@@ -1,13 +1,20 @@
 "use client";
 
 import { useState } from "react";
+
 import Logo from "./logo";
 import SearchBar from "./search-bar";
 import SearchList from "./search-list";
 
+import { useGetGeniusSearch } from "@/app/hooks/queries/use-get-genius-search";
+import { useDebounce } from "@/app/hooks/use-debounce";
+
 export default function Main() {
   const [isFocused, setIsFocused] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+
+  const debouncedSearchValue = useDebounce(searchValue, 300);
+  const searchQuery = useGetGeniusSearch(debouncedSearchValue);
 
   return (
     <main className="col center h-full w-full">
@@ -18,8 +25,13 @@ export default function Main() {
           setIsFocused={setIsFocused}
           searchValue={searchValue}
           setSearchValue={setSearchValue}
+          searchResults={searchQuery.data}
         />
-        <SearchList isFocused={isFocused} searchValue={searchValue} />
+        <SearchList
+          isFocused={isFocused}
+          searchValue={searchValue}
+          searchQuery={searchQuery}
+        />
       </div>
     </main>
   );
