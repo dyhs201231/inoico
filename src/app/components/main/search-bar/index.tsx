@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import SearchBarButton from "../search-bar-button";
 
@@ -10,18 +10,21 @@ import useDarkMode from "@/app/hooks/use-darkmode";
 import { SearchResult } from "@/app/types/search";
 
 export default function SearchBar({
-  setIsFocused,
+  isFocused,
   searchValue,
-  setSearchValue,
   searchResults,
+  setIsFocused,
+  setSearchValue,
 }: {
-  setIsFocused: (isFocused: boolean) => void;
+  isFocused: boolean;
   searchValue: string;
-  setSearchValue: (searchValue: string) => void;
   searchResults: SearchResult[];
+  setIsFocused: (isFocused: boolean) => void;
+  setSearchValue: (searchValue: string) => void;
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [showTooltip, setShowTooltip] = useState(false);
 
   const { startRecording, isLoading } = useIdentify();
   const { isDarkMode } = useDarkMode();
@@ -81,6 +84,28 @@ export default function SearchBar({
             priority
           />
 
+          {showTooltip && !isFocused && (
+            <div className="absolute top-24 z-20 flex items-center gap-3">
+              <Image
+                src={
+                  isDarkMode
+                    ? "/images/dark_ver_search_bar_tooltip.png"
+                    : "/images/search_bar_tooltip.png"
+                }
+                alt="search tooltip"
+                width={314}
+                height={76}
+                className="h-auto"
+              />
+
+              <span
+                className={`absolute top-7 left-7 flex items-center justify-center text-[30px] ${isDarkMode ? "text-black" : "text-white"}`}
+              >
+                Search for a song or artist.
+              </span>
+            </div>
+          )}
+
           <form
             onSubmit={handleSearch}
             className="absolute top-7 right-20 left-4 flex w-full items-center justify-between"
@@ -92,8 +117,10 @@ export default function SearchBar({
               onChange={e => setSearchValue(e.target.value)}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setTimeout(() => setIsFocused(false), 200)}
-              placeholder="Search..."
-              className="w-full border-none bg-transparent text-3xl text-gray-800 placeholder-black outline-none focus:placeholder-transparent"
+              onMouseEnter={() => setShowTooltip(true)}
+              onMouseLeave={() => setShowTooltip(false)}
+              placeholder={isFocused ? "" : "Search..."}
+              className="w-full border-none bg-transparent text-3xl text-[var(--foreground)] placeholder-[var(--foreground)] outline-none"
             />
 
             <div className="absolute right-14 bottom-3 flex items-center justify-end gap-7">
