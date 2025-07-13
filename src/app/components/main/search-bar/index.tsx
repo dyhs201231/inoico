@@ -99,7 +99,11 @@ export default function SearchBar({
             <div className="absolute right-14 bottom-3 flex items-center justify-end gap-7">
               <SearchBarButton
                 type="button"
-                src="/icons/search_audio.svg"
+                src={
+                  isDarkMode
+                    ? "/icons/dark_ver_search_audio.svg"
+                    : "/icons/search_audio.svg"
+                }
                 width={25}
                 height={22}
                 onClick={handleRecorded}
@@ -107,7 +111,11 @@ export default function SearchBar({
 
               <SearchBarButton
                 type="submit"
-                src="/icons/search.svg"
+                src={
+                  isDarkMode
+                    ? "/icons/dark_ver_search.svg"
+                    : "/icons/search.svg"
+                }
                 width={30}
                 height={20}
               />
