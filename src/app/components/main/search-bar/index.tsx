@@ -78,6 +78,7 @@ export default function SearchBar({
             height={100}
             className="h-auto w-full cursor-pointer"
             onClick={handleImageClick}
+            priority
           />
 
           <form

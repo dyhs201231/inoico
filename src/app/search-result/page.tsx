@@ -1,20 +1,32 @@
-"use client";
+import { redirect } from "next/navigation";
+import { getGeniusSearch } from "../apis/genius";
+import ResultServer from "../components/result-server";
 
-import { useSearchParams } from "next/navigation";
+export default async function SearchResultPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ title: string; artist: string }>;
+}) {
+  const { title, artist } = await searchParams;
+  try {
+    const song = await getGeniusSearch(`${title} ${artist}`);
 
-export default function SearchResultPage() {
-  //search-result?title=네모의꿈&artist=아이유
-  const searchParams = useSearchParams();
-  const title = searchParams.get("title");
-  const artist = searchParams.get("artist");
+    if (!song?.[0]?.result) {
+      redirect("/search-no-result");
+    }
 
-  return (
-    <div className="flex h-screen w-screen items-center justify-center text-5xl font-bold">
-      SearchResultPage
-      <br />
-      {title}
-      <br />
-      {artist}
-    </div>
-  );
+    return <ResultServer song={song[0].result} />;
+  } catch {
+    redirect("/search-no-result");
+  }
 }
+
+// export default async function SearchResultPage({
+//   searchParams,
+// }: {
+//   searchParams: Promise<{ title: string; artist: string }>;
+// }) {
+//   const { title, artist } = await searchParams;
+
+//   return <Result title={title} artist={artist} />;
+// }
