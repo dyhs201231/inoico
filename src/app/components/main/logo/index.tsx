@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 import useDarkMode from "@/app/hooks/use-darkmode";

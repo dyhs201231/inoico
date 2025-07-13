@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 
 export default function ResultPaper({ children }: { children: ReactNode }) {
   return (
-    <div className="row center h-screen w-screen px-5 pt-[100px]">
+    <div className="row center h-screen w-full min-w-0 px-5 pt-[100px]">
       <div
         className="relative h-fit w-full max-w-[600px] p-5 pt-10 max-md:h-[600px] max-md:pt-12"
         style={{
