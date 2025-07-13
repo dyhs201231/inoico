@@ -11,13 +11,21 @@ export default function SongInfo({ songData }: { songData: SongInfoProps }) {
       <div className="col w-1/2 justify-center gap-2 text-3xl max-md:w-fit">
         <div className="font-bold">{songData.title}</div>
 
-        <div className="">아티스트 {songData.artist_names}</div>
+        <div className="row gap-2">
+          <div className="w-[65px]">artist</div>
 
-        <div className="">
-          발매일 {songData.release_date_components.year}.
-          {songData.release_date_components.month < 10 && "0"}
-          {songData.release_date_components.month}.
-          {songData.release_date_components.day}.
+          <div className="">{songData.artist_names}</div>
+        </div>
+
+        <div className="row gap-2">
+          <div className="w-[65px]">release</div>
+
+          <div className="">
+            {songData.release_date_components.year}.
+            {songData.release_date_components.month < 10 && "0"}
+            {songData.release_date_components.month}.
+            {songData.release_date_components.day}.
+          </div>
         </div>
       </div>
     </div>

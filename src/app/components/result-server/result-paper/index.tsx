@@ -1,7 +1,10 @@
 import Image from "next/image";
-import { ReactNode } from "react";
 
-export default function ResultPaper({ children }: { children: ReactNode }) {
+export default function ResultPaper({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="row center h-screen w-screen px-5 pt-[100px]">
       <div
