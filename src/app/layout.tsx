@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Provider from "./components/provider";
 import "./globals.css";
 
 import Footer from "./components/footer";
 import DesktopHeader from "./components/header/desktop";
+import Provider from "./components/provider";
 
 import { DarkModeProvider } from "./contexts/dark-mode/dark-mode-context";
 
@@ -27,7 +27,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function() {
+                const mode = localStorage.getItem("mode");
+                if (mode === "dark") {
+                  document.documentElement.classList.add("dark");
+                }
+            })();`,
+          }}
+        />
+      </head>
+
       <body className={`${meanKorean.className} antialiased`}>
         <DarkModeProvider>
           <Provider>
