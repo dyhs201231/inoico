@@ -120,7 +120,7 @@ export default function SearchBar({
               onMouseEnter={() => setShowTooltip(true)}
               onMouseLeave={() => setShowTooltip(false)}
               placeholder={isFocused ? "" : "Search..."}
-              className="w-full border-none bg-transparent text-3xl text-[var(--foreground)] placeholder-[var(--foreground)] outline-none"
+              className="w-full border-none bg-transparent text-3xl outline-none"
             />
 
             <div className="absolute right-14 bottom-3 flex items-center justify-end gap-7">
