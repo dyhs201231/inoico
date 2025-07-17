@@ -23,6 +23,26 @@ export function DarkModeProvider({ children }: { children: React.ReactNode }) {
       remove();
       setIsDarkMode(false);
     }
+
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === "mode") {
+        const newMode = e.newValue;
+
+        if (newMode === "dark") {
+          add();
+          setIsDarkMode(true);
+        } else {
+          remove();
+          setIsDarkMode(false);
+        }
+      }
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
   }, []);
 
   const onDarkMode = (mode: boolean) => {

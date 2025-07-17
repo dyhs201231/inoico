@@ -22,6 +22,7 @@ export default function Main() {
 
       <div className="relative">
         <SearchBar
+          isFocused={isFocused}
           setIsFocused={setIsFocused}
           searchValue={searchValue}
           setSearchValue={setSearchValue}

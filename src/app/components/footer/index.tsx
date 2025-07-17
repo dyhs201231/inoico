@@ -7,7 +7,7 @@ export default function Footer() {
     useGetBibleByEnglish();
 
   return (
-    <div className="col center h-[100px] border-t border-black bg-transparent text-lg font-bold dark:border-white">
+    <div className="col center h-[100px] border-t bg-transparent text-lg font-bold">
       <div>
         Copyright &copy; {new Date().getFullYear()} inoico All Rights Reserved.
       </div>
