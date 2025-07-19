@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import useDarkMode from "@/app/hooks/use-darkmode";
 
@@ -8,7 +9,7 @@ export default function Logo() {
   const { isDarkMode } = useDarkMode();
 
   return (
-    <div className="relative">
+    <Link href="/" className="relative">
       <div className="flex w-full justify-end gap-5">
         <Image
           src={isDarkMode ? "/images/dark_ver_note4.png" : "/images/note4.png"}
@@ -57,6 +58,6 @@ export default function Logo() {
         width={430}
         height={98}
       />
-    </div>
+    </Link>
   );
 }
