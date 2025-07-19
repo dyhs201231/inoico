@@ -11,6 +11,7 @@ export default function useIdentify() {
   const [isLoading, setIsLoading] = useState(false);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const audioChunksRef = useRef<BlobPart[]>([]);
 
@@ -26,14 +27,33 @@ export default function useIdentify() {
       }
     },
     onError: () => {
-      router.push("/search-no-result");
+      router.push("/search-no-result?type=audio");
+      setIsLoading(false);
     },
   });
+
+  const cleanupStream = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => {
+        track.stop();
+      });
+
+      streamRef.current = null;
+    }
+
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement
+    ) {
+      document.activeElement.blur();
+    }
+  };
 
   const startRecording = async () => {
     setIsLoading(true);
 
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    streamRef.current = stream;
 
     const recorder = new MediaRecorder(stream, {
       mimeType: "audio/webm;codecs=opus",
@@ -45,6 +65,8 @@ export default function useIdentify() {
 
     recorder.onstop = () => {
       const blob = new Blob(audioChunksRef.current, { type: "audio/webm" });
+
+      cleanupStream();
 
       identify(blob);
     };

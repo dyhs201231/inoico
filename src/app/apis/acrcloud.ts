@@ -13,7 +13,7 @@ export const identifyAudio = async (audioBlob: Blob): Promise<SongInfo> => {
     const result = await axios.post("/api/identify", formData);
 
     if (result.status === 404) {
-      redirect("/search-no-result");
+      redirect("/search-no-result?type=audio");
     }
 
     if (result.status !== 200) {
@@ -33,6 +33,6 @@ export const identifyAudio = async (audioBlob: Blob): Promise<SongInfo> => {
 
     return songInfo;
   } catch {
-    redirect("/search-no-result");
+    redirect("/search-no-result?type=audio");
   }
 };
