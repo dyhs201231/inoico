@@ -53,8 +53,8 @@ export default function SearchedHistory({
               className="row cursor-pointer items-center justify-between"
               onClick={() => handleClick(song)}
             >
-              <div className="row items-center gap-5">
-                <div className="relative h-12 w-12">
+              <div className="row items-center gap-5 max-md:gap-3">
+                <div className="relative h-12 w-12 max-lg:h-10 max-lg:w-10 max-md:h-8 max-md:w-8">
                   <Image
                     src={song.result.song_art_image_thumbnail_url}
                     alt="song art"
@@ -63,14 +63,14 @@ export default function SearchedHistory({
                   />
                 </div>
 
-                <div className="line-clamp-1 text-3xl">
+                <div className="line-clamp-1 text-3xl max-lg:text-xl max-md:text-sm">
                   {`${song.result.title} - ${song.result.artist_names}`}
                 </div>
               </div>
 
               <button
                 onClick={e => handleDeleteHistory(e, index)}
-                className="row center h-10 w-14 cursor-pointer pr-4 text-5xl"
+                className="row center h-10 w-14 cursor-pointer pr-4 text-5xl max-lg:h-10 max-lg:w-10 max-lg:pr-0 max-lg:text-4xl max-md:h-8 max-md:w-8 max-md:pr-2 max-md:text-3xl"
               >
                 <div className="h-fit w-fit rotate-45 leading-0">+</div>
               </button>

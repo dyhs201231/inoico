@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* tablet > max-lg : 900px ~ 550px */
+/* mobile > max-md : 550px ~ 320px */
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 320px;
+  --breakpoint-md: 550px;
+  --breakpoint-lg: 900px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

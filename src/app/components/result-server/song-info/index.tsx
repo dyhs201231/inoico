@@ -12,7 +12,7 @@ export default function SongInfo({ songData }: { songData: SongInfoProps }) {
         <div className="font-bold">{songData.title}</div>
 
         <div className="row gap-2">
-          <div className="w-[65px]">artist</div>
+          <div className="w-[65px] max-lg:w-[50px] max-md:w-[30px]">artist</div>
 
           <div className="">{songData.artist_names}</div>
         </div>

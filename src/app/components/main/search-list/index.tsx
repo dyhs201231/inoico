@@ -23,7 +23,7 @@ export default function SearchList({
 
   return (
     <div
-      className={`absolute top-14 left-2 w-full duration-300 ease-out ${
+      className={`absolute top-14 left-2 w-full duration-300 ease-out max-lg:top-6 max-lg:left-1 max-md:top-7 max-md:left-1 ${
         isFocused
           ? "z-10 translate-y-0 opacity-100"
           : "-z-10 -translate-y-2 opacity-0"
@@ -31,6 +31,7 @@ export default function SearchList({
     >
       <div className="relative">
         <div className="relative">
+          {/* desktop */}
           <Image
             src={
               isDarkMode
@@ -40,11 +41,37 @@ export default function SearchList({
             alt="search list"
             width={1000}
             height={100}
-            className="h-auto w-full max-w-4xl"
+            className="hidden h-auto w-full max-w-4xl lg:block"
+          />
+
+          {/* tablet */}
+          <Image
+            src={
+              isDarkMode
+                ? "/images/550/dark_ver_search_list.svg"
+                : "/images/550/search_list.svg"
+            }
+            alt="search list"
+            width={1000}
+            height={100}
+            className="hidden h-auto w-full max-w-4xl md:block lg:hidden"
+          />
+
+          {/* mobile */}
+          <Image
+            src={
+              isDarkMode
+                ? "/images/320/dark_ver_search_list.svg"
+                : "/images/320/search_list.svg"
+            }
+            alt="search list"
+            width={250}
+            height={100}
+            className="md:hidden"
           />
         </div>
 
-        <div className="absolute top-1/2 left-1/2 h-[250px] w-full -translate-x-1/2 -translate-y-1/2 p-10">
+        <div className="absolute top-10 left-1/2 h-[200px] w-full -translate-x-1/2 px-10 max-lg:top-6 max-lg:h-[110px] max-lg:px-5 max-md:top-5 max-md:h-[60px] max-md:px-3">
           <div className="col scrollbar-hide h-full gap-2 overflow-y-auto">
             <SearchedHistory debouncedSearchValue={debouncedSearchValue} />
 

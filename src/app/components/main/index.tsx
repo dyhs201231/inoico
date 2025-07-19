@@ -17,7 +17,7 @@ export default function Main() {
   const searchQuery = useGetGeniusSearch(debouncedSearchValue);
 
   return (
-    <main className="col center h-full w-full">
+    <main className="col center h-full w-full px-4">
       <Logo />
 
       <div className="relative">
@@ -28,6 +28,7 @@ export default function Main() {
           setSearchValue={setSearchValue}
           searchResults={searchQuery.data}
         />
+
         <SearchList
           isFocused={isFocused}
           searchValue={searchValue}

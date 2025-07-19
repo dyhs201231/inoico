@@ -47,6 +47,7 @@ export default function Logo() {
         </div>
       </div>
 
+      {/* desktop */}
       <Image
         src={
           isDarkMode
@@ -56,6 +57,33 @@ export default function Logo() {
         alt="main logo"
         width={430}
         height={98}
+        className="hidden lg:block"
+      />
+
+      {/* tablet */}
+      <Image
+        src={
+          isDarkMode
+            ? "/images/dark_ver_main_logo.png"
+            : "/images/main_logo.png"
+        }
+        alt="main logo"
+        width={300}
+        height={60}
+        className="hidden md:block lg:hidden"
+      />
+
+      {/* mobile */}
+      <Image
+        src={
+          isDarkMode
+            ? "/images/dark_ver_main_logo.png"
+            : "/images/main_logo.png"
+        }
+        alt="main logo"
+        width={220}
+        height={50}
+        className="md:hidden"
       />
     </Link>
   );

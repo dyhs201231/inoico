@@ -39,15 +39,16 @@ export default function DesktopHeader() {
       )}
 
       <div
-        className={`rounded-full p-[13px] ${isDarkMode ? "" : "bg-gray-300"}`}
+        className={`rounded-full p-[13px] max-md:p-3 ${isDarkMode ? "" : "bg-gray-300"}`}
         onClick={handleMode}
       >
-        <Image
-          src={isDarkMode ? "/icons/lightmode.svg" : "/icons/darkmode.svg"}
-          alt={isDarkMode ? "dark mode" : "light mode"}
-          width={24}
-          height={24}
-        />
+        <div className="relative h-5 w-5 max-md:h-4 max-md:w-4">
+          <Image
+            src={isDarkMode ? "/icons/lightmode.svg" : "/icons/darkmode.svg"}
+            alt={isDarkMode ? "dark mode" : "light mode"}
+            fill
+          />
+        </div>
       </div>
     </header>
   );

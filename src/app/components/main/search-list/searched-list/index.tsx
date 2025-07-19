@@ -39,10 +39,10 @@ export default function SearchedList({
     searchedList.map((song: SearchResult, index: number) => (
       <div key={index} className="col w-full">
         <div
-          className="row cursor-pointer items-center gap-5"
+          className="row cursor-pointer items-center gap-5 max-lg:gap-3 max-md:gap-3"
           onClick={() => handleClick(song)}
         >
-          <div className="relative h-12 w-12">
+          <div className="relative h-12 w-12 max-md:!h-8 max-md:!w-8">
             <Image
               src={song.result.song_art_image_thumbnail_url}
               alt="song art"
@@ -51,7 +51,7 @@ export default function SearchedList({
             />
           </div>
 
-          <div className="line-clamp-1 text-3xl">
+          <div className="line-clamp-1 text-3xl max-lg:text-xl max-md:text-sm">
             {`${song.result.title} - ${song.result.artist_names}`}
           </div>
         </div>
