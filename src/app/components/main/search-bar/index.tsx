@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
+import Listening from "../listening";
 import SearchBarButton from "../search-bar-button";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
@@ -55,19 +56,7 @@ export default function SearchBar({
   return (
     <>
       {isLoading ? (
-        <div className="row center">
-          <Image
-            src={
-              isDarkMode
-                ? "/images/dark_ver_listening.png"
-                : "/images/listening.png"
-            }
-            alt="loading"
-            width={230}
-            height={50}
-            className="row center mt-10"
-          />
-        </div>
+        <Listening className="mt-10" />
       ) : (
         <div className="relative mx-auto w-full max-w-4xl">
           <Image
