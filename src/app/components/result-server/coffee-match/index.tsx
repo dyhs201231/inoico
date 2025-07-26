@@ -17,7 +17,9 @@ export default function CoffeeMatch({
         />
       </div>
 
-      <div className="text-3xl text-black">{matchedCoffee.name}</div>
+      <div className="bg-amber-300 px-2 text-3xl font-semibold tracking-wide text-black">
+        {matchedCoffee.name}
+      </div>
     </div>
   );
 }

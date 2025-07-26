@@ -22,7 +22,7 @@ export default function ResultPaper({
           </div>
         </div>
 
-        <div className="col relative h-full gap-3 overflow-y-auto">
+        <div className="col relative h-full gap-5 overflow-y-auto">
           {children}
         </div>
       </div>

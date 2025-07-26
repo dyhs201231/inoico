@@ -11,8 +11,8 @@ export default function ResultServer({ song }: { song: SongInfoProps }) {
     <>
       <Matching />
       <ResultPaper>
-        <SongInfo songData={song} />
         <CoffeeMatch matchedCoffee={coffeeMatching(song)} />
+        <SongInfo songData={song} />
         <KakaoShare
           title={song.title}
           artist={song.artist_names}

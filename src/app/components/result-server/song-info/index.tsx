@@ -4,11 +4,11 @@ import Image from "next/image";
 export default function SongInfo({ songData }: { songData: SongInfoProps }) {
   return (
     <div className="row h-fit w-full justify-around text-black max-md:flex-col max-md:items-center max-md:gap-2">
-      <div className="row center relative h-[170px] w-[170px]">
+      <div className="row center relative h-[130px] w-[130px]">
         <Image src={songData.song_art_image_url} alt="song art" fill />
       </div>
 
-      <div className="col w-1/2 justify-center gap-2 text-3xl max-md:w-fit">
+      <div className="col w-1/2 justify-center gap-2 text-2xl max-md:w-fit">
         <div className="font-bold">{songData.title}</div>
 
         <div className="row gap-2">
