@@ -3,11 +3,17 @@
 /* tablet > max-lg : 900px ~ 550px */
 /* mobile > max-md : 550px ~ 320px */
 
+/* ~991 > 기존 이미지
+990~551 > 900 시안
+550~351 > 550 시안
+350~ > 350 시안 */
+
 @theme {
   --breakpoint-*: initial;
-  --breakpoint-sm: 320px;
-  --breakpoint-md: 550px;
-  --breakpoint-lg: 900px;
+  /* --breakpoint-sm: 320px; */
+  --breakpoint-sm: 420px;
+  --breakpoint-md: 700px;
+  --breakpoint-lg: 990px;
 }
 
 :root {
