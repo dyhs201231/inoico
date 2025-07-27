@@ -23,7 +23,7 @@ export default function SearchList({
 
   return (
     <div
-      className={`absolute top-14 left-2 w-full duration-300 ease-out max-lg:top-6 max-lg:left-1 max-md:top-7 max-md:left-1 ${
+      className={`absolute top-16 left-2 w-full duration-300 ease-out max-lg:top-8 max-lg:left-1 max-md:top-5 max-md:left-1 max-sm:top-7 max-sm:left-1 ${
         isFocused
           ? "z-10 translate-y-0 opacity-100"
           : "-z-10 -translate-y-2 opacity-0"
@@ -31,7 +31,6 @@ export default function SearchList({
     >
       <div className="relative">
         <div className="relative">
-          {/* desktop */}
           <Image
             src={
               isDarkMode
@@ -41,10 +40,10 @@ export default function SearchList({
             alt="search list"
             width={1000}
             height={100}
-            className="hidden h-auto w-full max-w-4xl lg:block"
+            className="h-auto w-[1000px] max-lg:hidden"
           />
 
-          {/* tablet */}
+          {/* lg */}
           <Image
             src={
               isDarkMode
@@ -52,12 +51,25 @@ export default function SearchList({
                 : "/images/550/search_list.svg"
             }
             alt="search list"
-            width={1000}
+            width={615}
             height={100}
-            className="hidden h-auto w-full max-w-4xl md:block lg:hidden"
+            className="hidden h-auto w-[615px] md:block lg:hidden"
           />
 
-          {/* mobile */}
+          {/* md */}
+          <Image
+            src={
+              isDarkMode
+                ? "/images/550/dark_ver_search_list.svg"
+                : "/images/550/search_list.svg"
+            }
+            alt="search list"
+            width={400}
+            height={100}
+            className="hidden h-auto w-[400px] sm:block md:hidden"
+          />
+
+          {/* sm */}
           <Image
             src={
               isDarkMode
@@ -65,13 +77,13 @@ export default function SearchList({
                 : "/images/320/search_list.svg"
             }
             alt="search list"
-            width={250}
+            width={245}
             height={100}
-            className="md:hidden"
+            className="h-auto w-[245px] sm:hidden"
           />
         </div>
 
-        <div className="absolute top-10 left-1/2 h-[200px] w-full -translate-x-1/2 px-10 max-lg:top-6 max-lg:h-[110px] max-lg:px-5 max-md:top-5 max-md:h-[60px] max-md:px-3">
+        <div className="absolute top-10 left-1/2 h-[200px] w-full -translate-x-1/2 px-10 max-lg:top-6 max-lg:h-[140px] max-lg:px-5 max-md:top-5 max-md:h-[90px] max-md:px-3 max-sm:top-5 max-sm:h-[60px] max-sm:px-4">
           <div className="col scrollbar-hide h-full gap-2 overflow-y-auto">
             <SearchedHistory debouncedSearchValue={debouncedSearchValue} />
 

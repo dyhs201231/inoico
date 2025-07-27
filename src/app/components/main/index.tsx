@@ -8,6 +8,7 @@ import SearchList from "./search-list";
 
 import { useGetGeniusSearch } from "@/app/hooks/queries/use-get-genius-search";
 import { useDebounce } from "@/app/hooks/use-debounce";
+import MobileInfo from "./mobile-info";
 
 export default function Main() {
   const [isFocused, setIsFocused] = useState(false);
@@ -17,7 +18,7 @@ export default function Main() {
   const searchQuery = useGetGeniusSearch(debouncedSearchValue);
 
   return (
-    <main className="col center h-full w-full px-4">
+    <main className="col center relative h-full w-full px-4">
       <Logo />
 
       <div className="relative">
@@ -35,6 +36,8 @@ export default function Main() {
           searchQuery={searchQuery}
         />
       </div>
+
+      <MobileInfo />
     </main>
   );
 }

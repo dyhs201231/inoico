@@ -23,7 +23,11 @@ export default function Matching() {
   }
 
   return (
-    <div className="row center bg-opacity-90 fixed inset-0 z-50">
+    <div
+      className={`row center bg-opacity-90 fixed inset-0 z-50 h-screen w-screen ${
+        isDarkMode ? "bg-black" : "bg-white"
+      }`}
+    >
       <div className="relative">
         <Image
           src={

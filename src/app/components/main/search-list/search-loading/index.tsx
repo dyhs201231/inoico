@@ -19,7 +19,7 @@ export default function SearchLoading({
           alt="note"
           width={30}
           height={10}
-          className="animate-pulse-fade absolute -translate-y-8 transform"
+          className="animate-pulse-fade absolute -translate-y-8 transform max-lg:-translate-y-6 max-lg:scale-75 max-md:-translate-y-4 max-md:scale-50 max-sm:-translate-y-3 max-sm:scale-40"
           style={{ animationDelay: "0.9s" }}
         />
 
@@ -28,7 +28,7 @@ export default function SearchLoading({
           alt="note"
           width={30}
           height={10}
-          className="animate-pulse-fade absolute translate-x-8 transform"
+          className="animate-pulse-fade absolute translate-x-8 transform max-lg:translate-x-6 max-lg:scale-75 max-md:translate-x-4 max-md:scale-50 max-sm:translate-x-3 max-sm:scale-40"
           style={{ animationDelay: "0.6s" }}
         />
 
@@ -37,7 +37,7 @@ export default function SearchLoading({
           alt="note"
           width={18}
           height={9}
-          className="animate-pulse-fade absolute translate-y-8 transform"
+          className="animate-pulse-fade absolute translate-y-8 transform max-lg:translate-y-6 max-lg:scale-75 max-md:translate-y-4 max-md:scale-50 max-sm:translate-y-3 max-sm:scale-40"
           style={{ animationDelay: "0.3s" }}
         />
 
@@ -46,7 +46,7 @@ export default function SearchLoading({
           alt="note"
           width={12}
           height={9}
-          className="animate-pulse-fade absolute -translate-x-8 transform"
+          className="animate-pulse-fade absolute -translate-x-8 transform max-lg:-translate-x-6 max-lg:scale-75 max-md:-translate-x-4 max-md:scale-50 max-sm:-translate-x-3 max-sm:scale-40"
           style={{ animationDelay: "0s" }}
         />
       </div>

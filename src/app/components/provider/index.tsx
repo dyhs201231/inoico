@@ -1,7 +1,6 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { PropsWithChildren, useState } from "react";
 import KakaoScript from "../kakao-share/script";
 
@@ -18,7 +17,7 @@ export default function Provider({ children }: PropsWithChildren) {
     <QueryClientProvider client={queryClient}>
       {children}
       <KakaoScript />
-      <ReactQueryDevtools initialIsOpen={false} />
+      {/* <ReactQueryDevtools initialIsOpen={false} position="bottom" /> */}
     </QueryClientProvider>
   );
 }

@@ -55,17 +55,10 @@ export default function SearchBar({
 
   return (
     <>
-      <div className="center fixed top-0 left-0 z-50 flex h-10 w-10 bg-red-500 text-base font-bold text-black max-lg:bg-amber-500 max-md:bg-amber-300 max-sm:bg-green-400">
-        <div className="max-lg:hidden">기존</div>
-        <div className="hidden md:block lg:hidden">lg 900</div>
-        <div className="hidden sm:block md:hidden">md 550</div>
-        <div className="sm:hidden">sm 320</div>
-      </div>
-
       {isLoading ? (
         <Listening className="mt-10" />
       ) : (
-        <div className="relative mx-auto w-full max-w-[1000px] max-lg:w-[615px] max-md:w-[400px] max-sm:w-[250px]">
+        <div className="relative mx-auto w-full max-w-[1000px] max-lg:w-[615px] max-md:w-[400px] max-sm:h-[50px] max-sm:w-[250px]">
           <>
             {/* 기존 */}
             <Image
@@ -82,7 +75,7 @@ export default function SearchBar({
               priority
             />
 
-            {/* lg 900 */}
+            {/* lg */}
             <Image
               src={
                 isDarkMode
@@ -91,13 +84,13 @@ export default function SearchBar({
               }
               alt="search bar"
               width={615}
-              height={56}
+              height={61}
               className="hidden h-auto w-full cursor-pointer md:block lg:hidden"
               onClick={handleImageClick}
               priority
             />
 
-            {/* md 550 */}
+            {/* md */}
             <Image
               src={
                 isDarkMode
@@ -106,13 +99,13 @@ export default function SearchBar({
               }
               alt="search bar"
               width={500}
-              height={43}
+              height={50}
               className="hidden h-auto w-full cursor-pointer sm:block md:hidden"
               onClick={handleImageClick}
               priority
             />
 
-            {/* sm 320 */}
+            {/* sm */}
             <Image
               src={
                 isDarkMode
@@ -121,7 +114,7 @@ export default function SearchBar({
               }
               alt="search bar"
               width={250}
-              height={43}
+              height={25}
               className="h-auto w-full cursor-pointer sm:hidden"
               onClick={handleImageClick}
               priority
@@ -129,7 +122,7 @@ export default function SearchBar({
           </>
 
           {showTooltip && !isFocused && (
-            <div className="absolute top-24 z-20 flex items-center gap-3">
+            <div className="absolute top-24 z-20 flex items-center gap-3 max-lg:hidden">
               <Image
                 src={
                   isDarkMode
@@ -164,7 +157,7 @@ export default function SearchBar({
               onMouseEnter={() => setShowTooltip(true)}
               onMouseLeave={() => setShowTooltip(false)}
               placeholder={isFocused ? "" : "Search..."}
-              className="w-full border-none bg-transparent text-3xl outline-none max-lg:text-xl max-md:text-xl"
+              className="w-full border-none bg-transparent text-3xl outline-none max-lg:text-xl max-md:text-lg max-sm:text-base"
             />
 
             {/* 기존 */}
@@ -193,7 +186,7 @@ export default function SearchBar({
               />
             </div>
 
-            {/* lg 900 */}
+            {/* lg */}
             <div className="absolute right-6 bottom-6 hidden items-center justify-end gap-3 md:flex lg:hidden">
               <SearchBarButton
                 type="button"
@@ -219,8 +212,8 @@ export default function SearchBar({
               />
             </div>
 
-            {/* md 550 */}
-            <div className="absolute right-4 bottom-5 hidden items-center justify-end gap-3 sm:flex md:hidden">
+            {/* md */}
+            <div className="absolute right-5 bottom-3 hidden items-center justify-end gap-3 sm:flex md:hidden">
               <SearchBarButton
                 type="button"
                 src={
@@ -245,8 +238,8 @@ export default function SearchBar({
               />
             </div>
 
-            {/* sm 320 */}
-            <div className="absolute right-4 bottom-4 flex items-center justify-end gap-3 sm:hidden">
+            {/* sm */}
+            <div className="absolute right-4 bottom-6 flex items-center justify-end gap-3 sm:hidden">
               <SearchBarButton
                 type="button"
                 src={
