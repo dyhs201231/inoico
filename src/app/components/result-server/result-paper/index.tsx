@@ -6,9 +6,9 @@ export default function ResultPaper({
   children: React.ReactNode;
 }) {
   return (
-    <div className="row center h-screen w-full min-w-0 px-5 max-md:h-[calc(100dvh-100px)]">
+    <div className="row center w-full min-w-0 p-5">
       <div
-        className="relative h-fit w-full max-w-[600px] p-5 pt-7 max-md:h-[600px] max-md:pt-12"
+        className="relative h-fit w-full max-w-[600px] p-5 max-md:w-[400px] md:pt-8"
         style={{
           backgroundImage: "url(/images/search_result_rect.png)",
           backgroundSize: "100% 100%",

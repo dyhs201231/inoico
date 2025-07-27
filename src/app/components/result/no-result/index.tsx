@@ -23,7 +23,7 @@ export default function NoResult({ type }: { type: string }) {
     }
   };
   return (
-    <div className="col center gap-10">
+    <div className="col center gap-10 max-lg:gap-7 max-md:gap-5 max-sm:gap-3">
       <Logo />
 
       {isLoading ? (
@@ -31,6 +31,7 @@ export default function NoResult({ type }: { type: string }) {
       ) : (
         <>
           <Image
+            className="max-lg:w-[200px] max-md:w-[150px] max-sm:w-[130px]"
             src={
               isDarkMode
                 ? "/images/dark_ver_search_no_result.svg"
@@ -41,9 +42,10 @@ export default function NoResult({ type }: { type: string }) {
             height={100}
           />
 
-          <section className="row center gap-10">
+          <section className="row center gap-10 max-lg:gap-5 max-md:gap-3 max-sm:gap-2">
             <button>
               <Image
+                className="max-lg:w-[50px] max-md:w-[40px] max-sm:w-[30px]"
                 src={
                   isDarkMode ? "/images/dark_ver_back.svg" : "/images/back.svg"
                 }
@@ -56,6 +58,7 @@ export default function NoResult({ type }: { type: string }) {
 
             <button>
               <Image
+                className="max-lg:w-[50px] max-md:w-[40px] max-sm:w-[30px]"
                 src={
                   isDarkMode
                     ? "/images/dark_ver_again.svg"
@@ -64,7 +67,6 @@ export default function NoResult({ type }: { type: string }) {
                 alt="search no result"
                 width={54}
                 height={18}
-                className="mt-2"
                 onClick={handleAgain}
               />
             </button>
