@@ -8,44 +8,43 @@ import useDarkMode from "@/app/hooks/use-darkmode";
 export default function Logo() {
   const { isDarkMode } = useDarkMode();
 
+  const FIRST_SMOKE = ["i", "no", "rae"];
+  const SECOND_SMOKE = ["i", "co", "fee"];
+
   return (
     <Link href="/" className="relative">
-      <div className="flex w-full justify-end gap-5">
-        <Image
-          src={isDarkMode ? "/images/dark_ver_note4.png" : "/images/note4.png"}
-          alt="note"
-          width={30}
-          height={10}
-          className="animate-pulse-fade absolute -top-3 right-11 -translate-y-8 transform"
-          style={{ animationDelay: "2.1s" }}
-        />
+      <div className="absolute -top-24 left-[82%]">
+        <div className="flex w-[90%] justify-end gap-2 text-lg font-semibold">
+          <div className="flex flex-col items-start">
+            {FIRST_SMOKE.map((char, index) => (
+              <div
+                key={index}
+                className="animate-float opacity-0"
+                style={{
+                  animationDelay: `${index * 0.3}s`,
+                  animationFillMode: "forwards",
+                }}
+              >
+                {char}
+              </div>
+            ))}
+          </div>
 
-        <Image
-          src={isDarkMode ? "/images/dark_ver_note3.png" : "/images/note3.png"}
-          alt="note"
-          width={30}
-          height={10}
-          className="animate-pulse-fade absolute -top-4 right-10 translate-x-8 transform"
-          style={{ animationDelay: "1.4s" }}
-        />
-
-        <Image
-          src={isDarkMode ? "/images/dark_ver_note2.png" : "/images/note2.png"}
-          alt="note"
-          width={18}
-          height={9}
-          className="animate-pulse-fade absolute -top-8 right-14 translate-y-8 transform"
-          style={{ animationDelay: "0.7s" }}
-        />
-
-        <Image
-          src={isDarkMode ? "/images/dark_ver_note1.png" : "/images/note1.png"}
-          alt="note"
-          width={12}
-          height={9}
-          className="animate-pulse-fade absolute -top-4 right-12 -translate-x-8 transform"
-          style={{ animationDelay: "0s" }}
-        />
+          <div className="relative top-10">
+            {SECOND_SMOKE.map((char, index) => (
+              <div
+                key={index + 4}
+                className="animate-float opacity-0"
+                style={{
+                  animationDelay: `${(index + 4) * 0.3}s`,
+                  animationFillMode: "forwards",
+                }}
+              >
+                {char}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <Image
