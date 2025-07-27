@@ -12,6 +12,7 @@ export interface SongInfoProps {
     month: number;
     day: number;
   };
+  release_date?: string;
 }
 
 export interface CoffeeMatchProps {
