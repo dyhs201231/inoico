@@ -8,7 +8,7 @@ import useDarkMode from "@/app/hooks/use-darkmode";
 export default function Logo() {
   const { isDarkMode } = useDarkMode();
 
-  const FIRST_SMOKE = ["i", "no", "rae", "e"];
+  const FIRST_SMOKE = ["i", "no", "rae"];
   const SECOND_SMOKE = ["i", "co", "fee"];
 
   return (
