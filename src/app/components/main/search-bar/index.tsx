@@ -32,6 +32,7 @@ export default function SearchBar({
 
   const handleImageClick = () => {
     inputRef.current?.focus();
+    setShowTooltip(false);
   };
 
   const handleRecorded = async () => {
@@ -58,7 +59,12 @@ export default function SearchBar({
       {isLoading ? (
         <Listening className="mt-10" />
       ) : (
-        <div className="relative mx-auto w-full max-w-[1000px] max-lg:w-[615px] max-md:w-[400px] max-sm:w-[350px]">
+        <div
+          className="relative mx-auto w-full max-w-[1000px] cursor-pointer max-lg:w-[615px] max-md:w-[400px] max-sm:w-[350px]"
+          onMouseEnter={() => setShowTooltip(true)}
+          onMouseLeave={() => setShowTooltip(false)}
+          onClick={handleImageClick}
+        >
           <>
             {/* 기존 */}
             <Image
@@ -154,8 +160,6 @@ export default function SearchBar({
               onChange={e => setSearchValue(e.target.value)}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setTimeout(() => setIsFocused(false), 200)}
-              onMouseEnter={() => setShowTooltip(true)}
-              onMouseLeave={() => setShowTooltip(false)}
               placeholder={isFocused ? "" : "Search..."}
               className="max-sm:lg w-full border-none bg-transparent text-3xl outline-none max-lg:text-xl max-md:text-lg"
             />
