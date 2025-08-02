@@ -19,7 +19,7 @@ export default function SongInfo({ songData }: { songData: SongInfoProps }) {
 
         {songData.release_date_components && (
           <div className="row gap-2">
-            <div className="w-[65px]">release</div>
+            <div className="w-[65px] max-lg:w-[50px]">release</div>
 
             <div className="">
               {songData.release_date_components.year}.

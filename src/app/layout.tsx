@@ -42,13 +42,6 @@ export default function RootLayout({
       </head>
 
       <body className={`${meanKorean.className} antialiased`}>
-        <div className="center fixed top-0 left-0 z-50 flex h-10 w-10 bg-red-500 text-base font-bold text-black max-lg:bg-amber-500 max-md:bg-amber-300 max-sm:bg-green-400">
-          <div className="max-lg:hidden">기존</div>
-          <div className="hidden md:block lg:hidden">lg 990</div>
-          <div className="hidden sm:block md:hidden">md 700</div>
-          <div className="sm:hidden">sm 420</div>
-        </div>
-
         <DarkModeProvider>
           <Provider>
             <DesktopHeader />

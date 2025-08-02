@@ -20,11 +20,7 @@ export default function DesktopHeader() {
   };
 
   return (
-    <header
-      className={`row fixed top-0 right-0 left-0 z-50 items-center justify-between px-[25px] py-[25px] ${
-        isDarkMode ? "bg-[#111111]" : "bg-white"
-      }`}
-    >
+    <header className="row bg-background fixed top-0 right-0 left-0 z-50 items-center justify-between px-[25px] py-[25px]">
       {isSearchResultPage ? (
         <div onClick={() => router.push("/")}>
           <Image

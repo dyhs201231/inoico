@@ -32,7 +32,7 @@ export default async function SearchResultPage({
     }
 
     return (
-      <div className="center flex min-h-screen w-full min-w-0 pt-20">
+      <div className="center flex min-h-screen w-full min-w-0">
         <ResultServer song={song[0].result} />
       </div>
     );
