@@ -10,6 +10,7 @@ export default function ResultServer({ song }: { song: SongInfoProps }) {
   return (
     <>
       <Matching />
+
       <ResultPaper>
         <CoffeeMatch matchedCoffee={coffeeMatching(song)} />
         <SongInfo songData={song} />

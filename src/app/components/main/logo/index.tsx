@@ -13,9 +13,9 @@ export default function Logo() {
 
   return (
     <Link href="/" className="relative">
-      <div className="absolute -top-24 left-[82%]">
-        <div className="flex w-[90%] justify-end gap-2 text-lg font-semibold">
-          <div className="flex flex-col items-start">
+      <div className="absolute -top-24 left-[82%] max-lg:-top-20 max-lg:left-[80%] max-md:-top-16 max-md:left-[79%] max-sm:-top-12 max-sm:left-[80%]">
+        <div className="flex w-[90%] justify-end gap-2 text-lg font-semibold max-lg:gap-2 max-lg:text-base max-md:gap-1.5 max-md:text-sm max-sm:gap-1 max-sm:text-xs">
+          <div className="col items-start gap-4 leading-3 max-lg:gap-3 max-md:gap-2 max-sm:gap-1">
             {FIRST_SMOKE.map((char, index) => (
               <div
                 key={index}
@@ -30,7 +30,7 @@ export default function Logo() {
             ))}
           </div>
 
-          <div className="relative top-10">
+          <div className="col relative top-10 gap-4 leading-3 max-lg:top-8 max-lg:gap-3 max-md:top-5 max-md:gap-2 max-sm:top-4 max-sm:gap-1">
             {SECOND_SMOKE.map((char, index) => (
               <div
                 key={index + 4}
@@ -47,6 +47,7 @@ export default function Logo() {
         </div>
       </div>
 
+      {/* desktop */}
       <Image
         src={
           isDarkMode
@@ -56,6 +57,33 @@ export default function Logo() {
         alt="main logo"
         width={430}
         height={98}
+        className="hidden lg:block"
+      />
+
+      {/* tablet */}
+      <Image
+        src={
+          isDarkMode
+            ? "/images/dark_ver_main_logo.png"
+            : "/images/main_logo.png"
+        }
+        alt="main logo"
+        width={300}
+        height={60}
+        className="hidden md:block lg:hidden"
+      />
+
+      {/* mobile */}
+      <Image
+        src={
+          isDarkMode
+            ? "/images/dark_ver_main_logo.png"
+            : "/images/main_logo.png"
+        }
+        alt="main logo"
+        width={220}
+        height={50}
+        className="md:hidden"
       />
     </Link>
   );

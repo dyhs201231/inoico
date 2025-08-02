@@ -31,7 +31,11 @@ export default async function SearchResultPage({
       redirect("/search-no-result");
     }
 
-    return <ResultServer song={song[0].result} />;
+    return (
+      <div className="center flex min-h-screen w-full min-w-0">
+        <ResultServer song={song[0].result} />
+      </div>
+    );
   } catch {
     redirect("/search-no-result");
   }

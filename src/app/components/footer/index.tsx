@@ -7,12 +7,12 @@ export default function Footer() {
     useGetBibleByEnglish();
 
   return (
-    <div className="col center h-[100px] border-t bg-transparent text-lg font-bold">
+    <div className="col center border-t bg-transparent px-4 text-lg font-bold max-lg:text-base max-md:text-sm">
       <div>
         Copyright &copy; {new Date().getFullYear()} inoico All Rights Reserved.
       </div>
 
-      <div className="col center h-14">
+      <div className="col center text-center">
         {isSuccess && (
           <>
             <div>{content}</div>

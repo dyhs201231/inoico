@@ -58,23 +58,71 @@ export default function SearchBar({
       {isLoading ? (
         <Listening className="mt-10" />
       ) : (
-        <div className="relative mx-auto w-full max-w-4xl">
-          <Image
-            src={
-              isDarkMode
-                ? "/images/dark_ver_search_bar.png"
-                : "/images/search_bar.png"
-            }
-            alt="search bar"
-            width={1000}
-            height={100}
-            className="h-auto w-full cursor-pointer"
-            onClick={handleImageClick}
-            priority
-          />
+        <div className="relative mx-auto w-full max-w-[1000px] max-lg:w-[615px] max-md:w-[400px] max-sm:h-[50px] max-sm:w-[250px]">
+          <>
+            {/* 기존 */}
+            <Image
+              src={
+                isDarkMode
+                  ? "/images/dark_ver_search_bar.png"
+                  : "/images/search_bar.png"
+              }
+              alt="search bar"
+              width={1000}
+              height={100}
+              className="h-auto w-full cursor-pointer max-lg:hidden"
+              onClick={handleImageClick}
+              priority
+            />
+
+            {/* lg */}
+            <Image
+              src={
+                isDarkMode
+                  ? "/images/900/dark_ver_search_bar.svg"
+                  : "/images/900/search_bar.svg"
+              }
+              alt="search bar"
+              width={615}
+              height={61}
+              className="hidden h-auto w-full cursor-pointer md:block lg:hidden"
+              onClick={handleImageClick}
+              priority
+            />
+
+            {/* md */}
+            <Image
+              src={
+                isDarkMode
+                  ? "/images/550/dark_ver_search_bar.svg"
+                  : "/images/550/search_bar.svg"
+              }
+              alt="search bar"
+              width={500}
+              height={50}
+              className="hidden h-auto w-full cursor-pointer sm:block md:hidden"
+              onClick={handleImageClick}
+              priority
+            />
+
+            {/* sm */}
+            <Image
+              src={
+                isDarkMode
+                  ? "/images/320/dark_ver_search_bar.svg"
+                  : "/images/320/search_bar.svg"
+              }
+              alt="search bar"
+              width={250}
+              height={25}
+              className="h-auto w-full cursor-pointer sm:hidden"
+              onClick={handleImageClick}
+              priority
+            />
+          </>
 
           {showTooltip && !isFocused && (
-            <div className="absolute top-24 z-20 flex items-center gap-3">
+            <div className="absolute top-24 z-20 flex items-center gap-3 max-lg:hidden">
               <Image
                 src={
                   isDarkMode
@@ -97,7 +145,7 @@ export default function SearchBar({
 
           <form
             onSubmit={handleSearch}
-            className="absolute top-7 right-20 left-4 flex w-full items-center justify-between"
+            className="absolute top-0 left-0 flex h-full w-full items-center justify-between pr-40 pl-4 max-lg:pr-20 max-lg:pl-4 max-md:pr-20 max-md:pl-4"
           >
             <input
               ref={inputRef}
@@ -109,10 +157,11 @@ export default function SearchBar({
               onMouseEnter={() => setShowTooltip(true)}
               onMouseLeave={() => setShowTooltip(false)}
               placeholder={isFocused ? "" : "Search..."}
-              className="w-full border-none bg-transparent text-3xl outline-none"
+              className="w-full border-none bg-transparent text-3xl outline-none max-lg:text-xl max-md:text-lg max-sm:text-base"
             />
 
-            <div className="absolute right-14 bottom-3 flex items-center justify-end gap-7">
+            {/* 기존 */}
+            <div className="absolute right-10 bottom-10 flex items-center justify-end gap-7 max-lg:hidden">
               <SearchBarButton
                 type="button"
                 src={
@@ -134,6 +183,84 @@ export default function SearchBar({
                 }
                 width={30}
                 height={20}
+              />
+            </div>
+
+            {/* lg */}
+            <div className="absolute right-6 bottom-6 hidden items-center justify-end gap-3 md:flex lg:hidden">
+              <SearchBarButton
+                type="button"
+                src={
+                  isDarkMode
+                    ? "/icons/320/dark_ver_search_audio.svg"
+                    : "/icons/320/search_audio.svg"
+                }
+                width={16}
+                height={26}
+                onClick={handleRecorded}
+              />
+
+              <SearchBarButton
+                type="submit"
+                src={
+                  isDarkMode
+                    ? "/icons/320/dark_ver_search.svg"
+                    : "/icons/320/search.svg"
+                }
+                width={17}
+                height={21}
+              />
+            </div>
+
+            {/* md */}
+            <div className="absolute right-5 bottom-3 hidden items-center justify-end gap-3 sm:flex md:hidden">
+              <SearchBarButton
+                type="button"
+                src={
+                  isDarkMode
+                    ? "/icons/320/dark_ver_search_audio.svg"
+                    : "/icons/320/search_audio.svg"
+                }
+                width={13}
+                height={20}
+                onClick={handleRecorded}
+              />
+
+              <SearchBarButton
+                type="submit"
+                src={
+                  isDarkMode
+                    ? "/icons/320/dark_ver_search.svg"
+                    : "/icons/320/search.svg"
+                }
+                width={14}
+                height={16}
+              />
+            </div>
+
+            {/* sm */}
+            <div className="absolute right-4 bottom-6 flex items-center justify-end gap-3 sm:hidden">
+              <SearchBarButton
+                type="button"
+                src={
+                  isDarkMode
+                    ? "/icons/320/dark_ver_search_audio.svg"
+                    : "/icons/320/search_audio.svg"
+                }
+                width={13}
+                height={20}
+                onClick={handleRecorded}
+              />
+
+              <SearchBarButton
+                type="submit"
+                src={
+                  isDarkMode
+                    ? "/icons/320/dark_ver_search.svg"
+                    : "/icons/320/search.svg"
+                }
+                width={14}
+                height={16}
               />
             </div>
           </form>

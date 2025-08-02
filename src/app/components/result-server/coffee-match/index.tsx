@@ -8,7 +8,7 @@ export default function CoffeeMatch({
 }) {
   return (
     <div className="col center">
-      <div className="relative h-[200px] w-[200px]">
+      <div className="relative h-[200px] w-[200px] max-lg:h-[150px] max-lg:w-[150px] max-md:h-[100px] max-md:w-[100px]">
         <Image
           src={matchedCoffee.image}
           alt="matched coffee"
