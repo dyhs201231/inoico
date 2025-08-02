@@ -29,6 +29,7 @@ export const identifyAudio = async (audioBlob: Blob): Promise<SongInfo> => {
     const songInfo = {
       title: response.title,
       artist: response.artists[0].name,
+      release_date: response.release_date || "",
     };
 
     return songInfo;

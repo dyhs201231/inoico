@@ -17,16 +17,18 @@ export default function SongInfo({ songData }: { songData: SongInfoProps }) {
           <div className="">{songData.artist_names}</div>
         </div>
 
-        <div className="row gap-2">
-          <div className="w-[65px]">release</div>
+        {songData.release_date_components && (
+          <div className="row gap-2">
+            <div className="w-[65px]">release</div>
 
-          <div className="">
-            {songData.release_date_components.year}.
-            {songData.release_date_components.month < 10 && "0"}
-            {songData.release_date_components.month}.
-            {songData.release_date_components.day}.
+            <div className="">
+              {songData.release_date_components.year}.
+              {songData.release_date_components.month < 10 && "0"}
+              {songData.release_date_components.month}.
+              {songData.release_date_components.day}.
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
