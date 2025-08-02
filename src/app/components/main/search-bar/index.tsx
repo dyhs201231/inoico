@@ -58,7 +58,7 @@ export default function SearchBar({
       {isLoading ? (
         <Listening className="mt-10" />
       ) : (
-        <div className="relative mx-auto w-full max-w-[1000px] max-lg:w-[615px] max-md:w-[400px] max-sm:h-[50px] max-sm:w-[250px]">
+        <div className="relative mx-auto w-full max-w-[1000px] max-lg:w-[615px] max-md:w-[400px] max-sm:w-[350px]">
           <>
             {/* 기존 */}
             <Image
@@ -113,9 +113,9 @@ export default function SearchBar({
                   : "/images/320/search_bar.svg"
               }
               alt="search bar"
-              width={250}
-              height={25}
-              className="h-auto w-full cursor-pointer sm:hidden"
+              width={350}
+              height={30}
+              className="cursor-pointer sm:hidden"
               onClick={handleImageClick}
               priority
             />
@@ -145,7 +145,7 @@ export default function SearchBar({
 
           <form
             onSubmit={handleSearch}
-            className="absolute top-0 left-0 flex h-full w-full items-center justify-between pr-40 pl-4 max-lg:pr-20 max-lg:pl-4 max-md:pr-20 max-md:pl-4"
+            className="center absolute top-0 left-0 flex h-full w-full pr-40 pl-4 max-lg:pr-20 max-lg:pl-4 max-md:pr-20 max-md:pl-4"
           >
             <input
               ref={inputRef}
@@ -157,7 +157,7 @@ export default function SearchBar({
               onMouseEnter={() => setShowTooltip(true)}
               onMouseLeave={() => setShowTooltip(false)}
               placeholder={isFocused ? "" : "Search..."}
-              className="w-full border-none bg-transparent text-3xl outline-none max-lg:text-xl max-md:text-lg max-sm:text-base"
+              className="max-sm:lg w-full border-none bg-transparent text-3xl outline-none max-lg:text-xl max-md:text-lg"
             />
 
             {/* 기존 */}
@@ -239,7 +239,7 @@ export default function SearchBar({
             </div>
 
             {/* sm */}
-            <div className="absolute right-4 bottom-6 flex items-center justify-end gap-3 sm:hidden">
+            <div className="absolute right-4 bottom-7 flex items-center justify-end gap-3 sm:hidden">
               <SearchBarButton
                 type="button"
                 src={

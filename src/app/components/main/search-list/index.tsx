@@ -23,7 +23,7 @@ export default function SearchList({
 
   return (
     <div
-      className={`absolute top-16 left-2 w-full duration-300 ease-out max-lg:top-8 max-lg:left-1 max-md:top-5 max-md:left-1 max-sm:top-7 max-sm:left-1 ${
+      className={`absolute top-16 left-2 w-full duration-300 ease-out max-lg:top-8 max-lg:left-1 max-md:top-5 max-md:left-1 max-sm:top-10 max-sm:left-2 ${
         isFocused
           ? "z-10 translate-y-0 opacity-100"
           : "-z-10 -translate-y-2 opacity-0"
@@ -77,13 +77,13 @@ export default function SearchList({
                 : "/images/320/search_list.svg"
             }
             alt="search list"
-            width={245}
+            width={340}
             height={100}
-            className="h-auto w-[245px] sm:hidden"
+            className="h-auto w-[340px] sm:hidden"
           />
         </div>
 
-        <div className="absolute top-10 left-1/2 h-[200px] w-full -translate-x-1/2 px-10 max-lg:top-6 max-lg:h-[140px] max-lg:px-5 max-md:top-5 max-md:h-[90px] max-md:px-3 max-sm:top-5 max-sm:h-[60px] max-sm:px-4">
+        <div className="absolute top-10 left-1/2 h-[200px] w-full -translate-x-1/2 px-10 max-lg:top-6 max-lg:h-[140px] max-lg:px-5 max-md:top-5 max-md:h-[90px] max-md:px-3 max-sm:top-5 max-sm:h-[90px] max-sm:px-4">
           <div className="col scrollbar-hide h-full gap-2 overflow-y-auto">
             <SearchedHistory debouncedSearchValue={debouncedSearchValue} />
 
