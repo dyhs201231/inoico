@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -8,11 +7,12 @@ import Listening from "../../main/listening";
 import Logo from "../../main/logo";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 
 export default function NoResult({ type }: { type: string }) {
-  const { theme } = useTheme();
   const router = useRouter();
   const { startRecording, isLoading } = useIdentify();
+  const { isDark, mounted } = useResolvedTheme();
 
   const handleAgain = async () => {
     if (type === "audio") {
@@ -21,6 +21,11 @@ export default function NoResult({ type }: { type: string }) {
       router.push("/");
     }
   };
+
+  if (!mounted) {
+    return null;
+  }
+
   return (
     <div className="col center gap-10 max-lg:gap-7 max-md:gap-5 max-sm:gap-3">
       <Logo />
@@ -32,7 +37,7 @@ export default function NoResult({ type }: { type: string }) {
           <Image
             className="max-lg:w-[200px] max-md:w-[150px] max-sm:w-[130px]"
             src={
-              theme === "dark"
+              isDark
                 ? "/images/dark_ver_search_no_result.svg"
                 : "/images/search_no_result.svg"
             }
@@ -45,11 +50,7 @@ export default function NoResult({ type }: { type: string }) {
             <button>
               <Image
                 className="max-lg:w-[50px] max-md:w-[40px] max-sm:w-[30px]"
-                src={
-                  theme === "dark"
-                    ? "/images/dark_ver_back.svg"
-                    : "/images/back.svg"
-                }
+                src={isDark ? "/images/dark_ver_back.svg" : "/images/back.svg"}
                 alt="search no result"
                 width={61}
                 height={24}
@@ -61,9 +62,7 @@ export default function NoResult({ type }: { type: string }) {
               <Image
                 className="max-lg:w-[50px] max-md:w-[40px] max-sm:w-[30px]"
                 src={
-                  theme === "dark"
-                    ? "/images/dark_ver_again.svg"
-                    : "/images/again.svg"
+                  isDark ? "/images/dark_ver_again.svg" : "/images/again.svg"
                 }
                 alt="search no result"
                 width={54}

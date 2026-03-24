@@ -1,18 +1,20 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 
 export default function Listening({ className }: { className?: string }) {
-  const { theme } = useTheme();
+  const { isDark, mounted } = useResolvedTheme();
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <div className="row center relative">
       <Image
         src={
-          theme === "dark"
-            ? "/images/dark_ver_listening.png"
-            : "/images/listening.png"
+          isDark ? "/images/dark_ver_listening.png" : "/images/listening.png"
         }
         alt="loading"
         width={230}
@@ -23,7 +25,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* lg */}
       <Image
         src={
-          theme === "dark"
+          isDark
             ? "/images/900/dark_ver_listening.svg"
             : "/images/900/listening.svg"
         }
@@ -36,7 +38,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* md */}
       <Image
         src={
-          theme === "dark"
+          isDark
             ? "/images/550/dark_ver_listening.svg"
             : "/images/550/listening.svg"
         }
@@ -49,7 +51,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* sm */}
       <Image
         src={
-          theme === "dark"
+          isDark
             ? "/images/320/dark_ver_listening.svg"
             : "/images/320/listening.svg"
         }

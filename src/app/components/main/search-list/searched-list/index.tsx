@@ -1,7 +1,7 @@
-import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import { SearchResult } from "@/app/types/search";
 
 export default function SearchedList({
@@ -11,8 +11,8 @@ export default function SearchedList({
   isSuccess: boolean;
   searchedList: SearchResult[];
 }) {
-  const { theme } = useTheme();
   const router = useRouter();
+  const { isDark, mounted } = useResolvedTheme();
 
   const handleClick = (song: SearchResult) => {
     router.push(
@@ -32,6 +32,10 @@ export default function SearchedList({
 
     localStorage.setItem("song-history", JSON.stringify([song]));
   };
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     isSuccess &&
@@ -59,7 +63,7 @@ export default function SearchedList({
         {index !== searchedList.length - 1 && (
           <Image
             src={
-              theme === "dark"
+              isDark
                 ? "/images/dark_ver_search_list_line.png"
                 : "/images/search_list_line.png"
             }

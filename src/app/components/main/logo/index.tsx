@@ -1,11 +1,15 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Logo() {
-  const { theme } = useTheme();
+  const { isDark, mounted } = useResolvedTheme();
+
+  if (!mounted) {
+    return null;
+  }
 
   const FIRST_SMOKE = ["i", "no", "rae"];
   const SECOND_SMOKE = ["i", "co", "fee"];
@@ -49,9 +53,7 @@ export default function Logo() {
       {/* desktop */}
       <Image
         src={
-          theme === "dark"
-            ? "/images/dark_ver_main_logo.png"
-            : "/images/main_logo.png"
+          isDark ? "/images/dark_ver_main_logo.png" : "/images/main_logo.png"
         }
         alt="main logo"
         width={430}
@@ -62,9 +64,7 @@ export default function Logo() {
       {/* tablet */}
       <Image
         src={
-          theme === "dark"
-            ? "/images/dark_ver_main_logo.png"
-            : "/images/main_logo.png"
+          isDark ? "/images/dark_ver_main_logo.png" : "/images/main_logo.png"
         }
         alt="main logo"
         width={300}
@@ -75,9 +75,7 @@ export default function Logo() {
       {/* mobile */}
       <Image
         src={
-          theme === "dark"
-            ? "/images/dark_ver_main_logo.png"
-            : "/images/main_logo.png"
+          isDark ? "/images/dark_ver_main_logo.png" : "/images/main_logo.png"
         }
         alt="main logo"
         width={220}

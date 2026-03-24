@@ -1,7 +1,7 @@
 import { useDebounce } from "@/app/hooks/use-debounce";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import { SearchResult } from "@/app/types/search";
 import { UseQueryResult } from "@tanstack/react-query";
-import { useTheme } from "next-themes";
 import Image from "next/image";
 import SearchError from "./search-error";
 import SearchLoading from "./search-loading";
@@ -17,9 +17,13 @@ export default function SearchList({
   searchValue: string;
   searchQuery: UseQueryResult<SearchResult[], Error>;
 }) {
-  const { theme } = useTheme();
   const debouncedSearchValue = useDebounce(searchValue, 300);
   const { data: searchedList, isLoading, isSuccess, isError } = searchQuery;
+  const { isDark, mounted } = useResolvedTheme();
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <div
@@ -33,7 +37,7 @@ export default function SearchList({
         <div className="relative">
           <Image
             src={
-              theme === "dark"
+              isDark
                 ? "/images/dark_ver_search_list.png"
                 : "/images/search_list.png"
             }
@@ -46,7 +50,7 @@ export default function SearchList({
           {/* lg */}
           <Image
             src={
-              theme === "dark"
+              isDark
                 ? "/images/550/dark_ver_search_list.svg"
                 : "/images/550/search_list.svg"
             }
@@ -59,7 +63,7 @@ export default function SearchList({
           {/* md */}
           <Image
             src={
-              theme === "dark"
+              isDark
                 ? "/images/550/dark_ver_search_list.svg"
                 : "/images/550/search_list.svg"
             }
@@ -72,7 +76,7 @@ export default function SearchList({
           {/* sm */}
           <Image
             src={
-              theme === "dark"
+              isDark
                 ? "/images/320/dark_ver_search_list.svg"
                 : "/images/320/search_list.svg"
             }

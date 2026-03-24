@@ -1,4 +1,4 @@
-import { useTheme } from "next-themes";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -8,9 +8,9 @@ export default function SearchedHistory({
 }: {
   debouncedSearchValue: string;
 }) {
-  const { theme } = useTheme();
   const router = useRouter();
   const [songHistory, setSongHistory] = useState<any[]>([]);
+  const { isDark, mounted } = useResolvedTheme();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -24,6 +24,10 @@ export default function SearchedHistory({
       `/search-result?title=${song.result.title}&artist=${song.result.artist_names}`
     );
   };
+
+  if (!mounted) {
+    return null;
+  }
 
   const handleDeleteHistory = (e: React.MouseEvent, index: number) => {
     e.stopPropagation();
@@ -78,7 +82,7 @@ export default function SearchedHistory({
             {index !== songHistory.length - 1 && (
               <Image
                 src={
-                  theme === "dark"
+                  isDark
                     ? "/images/dark_ver_search_list_line.png"
                     : "/images/search_list_line.png"
                 }
