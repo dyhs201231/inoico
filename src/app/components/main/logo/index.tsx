@@ -1,12 +1,11 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
 
-import useDarkMode from "@/app/hooks/use-darkmode";
-
 export default function Logo() {
-  const { isDarkMode } = useDarkMode();
+  const { theme } = useTheme();
 
   const FIRST_SMOKE = ["i", "no", "rae"];
   const SECOND_SMOKE = ["i", "co", "fee"];
@@ -50,7 +49,7 @@ export default function Logo() {
       {/* desktop */}
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/dark_ver_main_logo.png"
             : "/images/main_logo.png"
         }
@@ -63,7 +62,7 @@ export default function Logo() {
       {/* tablet */}
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/dark_ver_main_logo.png"
             : "/images/main_logo.png"
         }
@@ -76,7 +75,7 @@ export default function Logo() {
       {/* mobile */}
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/dark_ver_main_logo.png"
             : "/images/main_logo.png"
         }

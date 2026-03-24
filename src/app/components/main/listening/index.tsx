@@ -1,16 +1,16 @@
 "use client";
 
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 
 export default function Listening({ className }: { className?: string }) {
-  const { isDarkMode } = useDarkMode();
+  const { theme } = useTheme();
 
   return (
     <div className="row center relative">
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/dark_ver_listening.png"
             : "/images/listening.png"
         }
@@ -23,7 +23,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* lg */}
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/900/dark_ver_listening.svg"
             : "/images/900/listening.svg"
         }
@@ -36,7 +36,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* md */}
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/550/dark_ver_listening.svg"
             : "/images/550/listening.svg"
         }
@@ -49,7 +49,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* sm */}
       <Image
         src={
-          isDarkMode
+          theme === "dark"
             ? "/images/320/dark_ver_listening.svg"
             : "/images/320/listening.svg"
         }

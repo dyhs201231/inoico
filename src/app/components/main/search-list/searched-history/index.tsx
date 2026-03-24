@@ -1,4 +1,4 @@
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -8,10 +8,9 @@ export default function SearchedHistory({
 }: {
   debouncedSearchValue: string;
 }) {
+  const { theme } = useTheme();
   const router = useRouter();
   const [songHistory, setSongHistory] = useState<any[]>([]);
-
-  const { isDarkMode } = useDarkMode();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -79,7 +78,7 @@ export default function SearchedHistory({
             {index !== songHistory.length - 1 && (
               <Image
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/images/dark_ver_search_list_line.png"
                     : "/images/search_list_line.png"
                 }

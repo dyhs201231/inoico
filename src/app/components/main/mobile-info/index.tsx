@@ -1,9 +1,9 @@
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 export default function MobileInfo() {
-  const { isDarkMode } = useDarkMode();
+  const { theme } = useTheme();
   const [isClicked, setIsClicked] = useState(false);
   const componentRef = useRef<HTMLButtonElement>(null);
 
@@ -34,7 +34,7 @@ export default function MobileInfo() {
             className="center flex h-[60px] w-[250px]"
             style={{
               backgroundImage: `url(${
-                isDarkMode
+                theme === "dark"
                   ? "/images/dark_ver_mobile_tooltip.svg"
                   : "/images/mobile_tooltip.svg"
               })`,
@@ -44,7 +44,7 @@ export default function MobileInfo() {
             }}
           >
             <div
-              className={`h-5 text-xl leading-3 font-semibold ${isDarkMode ? "text-black" : "text-white"}`}
+              className={`h-5 text-xl leading-3 font-semibold ${theme === "dark" ? "text-black" : "text-white"}`}
             >
               Search for a song or artist.
             </div>
@@ -58,7 +58,7 @@ export default function MobileInfo() {
         >
           <Image
             src={
-              isDarkMode
+              theme === "dark"
                 ? "/icons/dark_ver_info_mark.svg"
                 : "/icons/info_mark.svg"
             }

@@ -1,14 +1,12 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-import useDarkMode from "@/app/hooks/use-darkmode";
-
 export default function Matching() {
   const [isVisible, setIsVisible] = useState(true);
-
-  const { isDarkMode } = useDarkMode();
+  const { theme } = useTheme();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -27,7 +25,7 @@ export default function Matching() {
       <div className="relative">
         <Image
           src={
-            isDarkMode
+            theme === "dark"
               ? "/images/dark_ver_matching.svg"
               : "/images/matching.svg"
           }

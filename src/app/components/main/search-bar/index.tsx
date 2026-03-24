@@ -1,3 +1,4 @@
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
@@ -6,7 +7,6 @@ import Listening from "../listening";
 import SearchBarButton from "../search-bar-button";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
-import useDarkMode from "@/app/hooks/use-darkmode";
 
 import { SearchResult } from "@/app/types/search";
 
@@ -23,12 +23,12 @@ export default function SearchBar({
   setIsFocused: (isFocused: boolean) => void;
   setSearchValue: (searchValue: string) => void;
 }) {
+  const { theme } = useTheme();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [showTooltip, setShowTooltip] = useState(false);
 
   const { startRecording, isLoading } = useIdentify();
-  const { isDarkMode } = useDarkMode();
 
   const handleImageClick = () => {
     inputRef.current?.focus();
@@ -69,7 +69,7 @@ export default function SearchBar({
             {/* 기존 */}
             <Image
               src={
-                isDarkMode
+                theme === "dark"
                   ? "/images/dark_ver_search_bar.png"
                   : "/images/search_bar.png"
               }
@@ -84,7 +84,7 @@ export default function SearchBar({
             {/* lg */}
             <Image
               src={
-                isDarkMode
+                theme === "dark"
                   ? "/images/900/dark_ver_search_bar.svg"
                   : "/images/900/search_bar.svg"
               }
@@ -99,7 +99,7 @@ export default function SearchBar({
             {/* md */}
             <Image
               src={
-                isDarkMode
+                theme === "dark"
                   ? "/images/550/dark_ver_search_bar.svg"
                   : "/images/550/search_bar.svg"
               }
@@ -114,7 +114,7 @@ export default function SearchBar({
             {/* sm */}
             <Image
               src={
-                isDarkMode
+                theme === "dark"
                   ? "/images/320/dark_ver_search_bar.svg"
                   : "/images/320/search_bar.svg"
               }
@@ -131,7 +131,7 @@ export default function SearchBar({
             <div className="absolute top-24 z-20 flex items-center gap-3 max-lg:hidden">
               <Image
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/images/dark_ver_search_bar_tooltip.png"
                     : "/images/search_bar_tooltip.png"
                 }
@@ -142,7 +142,7 @@ export default function SearchBar({
               />
 
               <span
-                className={`absolute top-7 left-7 flex items-center justify-center text-[30px] ${isDarkMode ? "text-black" : "text-white"}`}
+                className={`absolute top-7 left-7 flex items-center justify-center text-[30px] ${theme === "dark" ? "text-black" : "text-white"}`}
               >
                 Search for a song or artist.
               </span>
@@ -169,7 +169,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="button"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/dark_ver_search_audio.svg"
                     : "/icons/search_audio.svg"
                 }
@@ -181,7 +181,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="submit"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/dark_ver_search.svg"
                     : "/icons/search.svg"
                 }
@@ -195,7 +195,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="button"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/320/dark_ver_search_audio.svg"
                     : "/icons/320/search_audio.svg"
                 }
@@ -207,7 +207,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="submit"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/320/dark_ver_search.svg"
                     : "/icons/320/search.svg"
                 }
@@ -221,7 +221,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="button"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/320/dark_ver_search_audio.svg"
                     : "/icons/320/search_audio.svg"
                 }
@@ -233,7 +233,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="submit"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/320/dark_ver_search.svg"
                     : "/icons/320/search.svg"
                 }
@@ -247,7 +247,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="button"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/320/dark_ver_search_audio.svg"
                     : "/icons/320/search_audio.svg"
                 }
@@ -259,7 +259,7 @@ export default function SearchBar({
               <SearchBarButton
                 type="submit"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/icons/320/dark_ver_search.svg"
                     : "/icons/320/search.svg"
                 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -7,12 +8,10 @@ import Listening from "../../main/listening";
 import Logo from "../../main/logo";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
-import useDarkMode from "@/app/hooks/use-darkmode";
 
 export default function NoResult({ type }: { type: string }) {
+  const { theme } = useTheme();
   const router = useRouter();
-
-  const { isDarkMode } = useDarkMode();
   const { startRecording, isLoading } = useIdentify();
 
   const handleAgain = async () => {
@@ -33,7 +32,7 @@ export default function NoResult({ type }: { type: string }) {
           <Image
             className="max-lg:w-[200px] max-md:w-[150px] max-sm:w-[130px]"
             src={
-              isDarkMode
+              theme === "dark"
                 ? "/images/dark_ver_search_no_result.svg"
                 : "/images/search_no_result.svg"
             }
@@ -47,7 +46,9 @@ export default function NoResult({ type }: { type: string }) {
               <Image
                 className="max-lg:w-[50px] max-md:w-[40px] max-sm:w-[30px]"
                 src={
-                  isDarkMode ? "/images/dark_ver_back.svg" : "/images/back.svg"
+                  theme === "dark"
+                    ? "/images/dark_ver_back.svg"
+                    : "/images/back.svg"
                 }
                 alt="search no result"
                 width={61}
@@ -60,7 +61,7 @@ export default function NoResult({ type }: { type: string }) {
               <Image
                 className="max-lg:w-[50px] max-md:w-[40px] max-sm:w-[30px]"
                 src={
-                  isDarkMode
+                  theme === "dark"
                     ? "/images/dark_ver_again.svg"
                     : "/images/again.svg"
                 }
