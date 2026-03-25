@@ -1,14 +1,12 @@
 "use client";
 
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-import useDarkMode from "@/app/hooks/use-darkmode";
-
 export default function Matching() {
   const [isVisible, setIsVisible] = useState(true);
-
-  const { isDarkMode } = useDarkMode();
+  const { isDark, mounted } = useResolvedTheme();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -18,7 +16,7 @@ export default function Matching() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (!isVisible) {
+  if (!isVisible || !mounted) {
     return null;
   }
 
@@ -27,9 +25,7 @@ export default function Matching() {
       <div className="relative">
         <Image
           src={
-            isDarkMode
-              ? "/images/dark_ver_matching.svg"
-              : "/images/matching.svg"
+            isDark ? "/images/dark_ver_matching.svg" : "/images/matching.svg"
           }
           alt="loading"
           width={230}

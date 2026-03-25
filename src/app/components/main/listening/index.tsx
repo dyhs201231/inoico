@@ -1,18 +1,20 @@
 "use client";
 
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 
 export default function Listening({ className }: { className?: string }) {
-  const { isDarkMode } = useDarkMode();
+  const { isDark, mounted } = useResolvedTheme();
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <div className="row center relative">
       <Image
         src={
-          isDarkMode
-            ? "/images/dark_ver_listening.png"
-            : "/images/listening.png"
+          isDark ? "/images/dark_ver_listening.png" : "/images/listening.png"
         }
         alt="loading"
         width={230}
@@ -23,7 +25,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* lg */}
       <Image
         src={
-          isDarkMode
+          isDark
             ? "/images/900/dark_ver_listening.svg"
             : "/images/900/listening.svg"
         }
@@ -36,7 +38,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* md */}
       <Image
         src={
-          isDarkMode
+          isDark
             ? "/images/550/dark_ver_listening.svg"
             : "/images/550/listening.svg"
         }
@@ -49,7 +51,7 @@ export default function Listening({ className }: { className?: string }) {
       {/* sm */}
       <Image
         src={
-          isDarkMode
+          isDark
             ? "/images/320/dark_ver_listening.svg"
             : "/images/320/listening.svg"
         }

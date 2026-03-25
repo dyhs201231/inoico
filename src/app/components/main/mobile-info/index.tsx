@@ -1,11 +1,11 @@
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 export default function MobileInfo() {
-  const { isDarkMode } = useDarkMode();
   const [isClicked, setIsClicked] = useState(false);
   const componentRef = useRef<HTMLButtonElement>(null);
+  const { isDark, mounted } = useResolvedTheme();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -26,6 +26,10 @@ export default function MobileInfo() {
     };
   }, [isClicked]);
 
+  if (!mounted) {
+    return null;
+  }
+
   return (
     <div className="absolute right-0 bottom-0 h-fit w-fit p-3 select-none lg:hidden">
       <div className="col items-end">
@@ -34,7 +38,7 @@ export default function MobileInfo() {
             className="center flex h-[60px] w-[250px]"
             style={{
               backgroundImage: `url(${
-                isDarkMode
+                isDark
                   ? "/images/dark_ver_mobile_tooltip.svg"
                   : "/images/mobile_tooltip.svg"
               })`,
@@ -44,7 +48,7 @@ export default function MobileInfo() {
             }}
           >
             <div
-              className={`h-5 text-xl leading-3 font-semibold ${isDarkMode ? "text-black" : "text-white"}`}
+              className={`h-5 text-xl leading-3 font-semibold ${isDark ? "text-black" : "text-white"}`}
             >
               Search for a song or artist.
             </div>
@@ -58,9 +62,7 @@ export default function MobileInfo() {
         >
           <Image
             src={
-              isDarkMode
-                ? "/icons/dark_ver_info_mark.svg"
-                : "/icons/info_mark.svg"
+              isDark ? "/icons/dark_ver_info_mark.svg" : "/icons/info_mark.svg"
             }
             alt="info mark"
             fill

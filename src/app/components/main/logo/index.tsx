@@ -1,12 +1,15 @@
 "use client";
 
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 import Link from "next/link";
 
-import useDarkMode from "@/app/hooks/use-darkmode";
-
 export default function Logo() {
-  const { isDarkMode } = useDarkMode();
+  const { isDark, mounted } = useResolvedTheme();
+
+  if (!mounted) {
+    return null;
+  }
 
   const FIRST_SMOKE = ["i", "no", "rae"];
   const SECOND_SMOKE = ["i", "co", "fee"];
@@ -50,9 +53,7 @@ export default function Logo() {
       {/* desktop */}
       <Image
         src={
-          isDarkMode
-            ? "/images/dark_ver_main_logo.png"
-            : "/images/main_logo.png"
+          isDark ? "/images/dark_ver_main_logo.png" : "/images/main_logo.png"
         }
         alt="main logo"
         width={430}
@@ -63,9 +64,7 @@ export default function Logo() {
       {/* tablet */}
       <Image
         src={
-          isDarkMode
-            ? "/images/dark_ver_main_logo.png"
-            : "/images/main_logo.png"
+          isDark ? "/images/dark_ver_main_logo.png" : "/images/main_logo.png"
         }
         alt="main logo"
         width={300}
@@ -76,9 +75,7 @@ export default function Logo() {
       {/* mobile */}
       <Image
         src={
-          isDarkMode
-            ? "/images/dark_ver_main_logo.png"
-            : "/images/main_logo.png"
+          isDark ? "/images/dark_ver_main_logo.png" : "/images/main_logo.png"
         }
         alt="main logo"
         width={220}

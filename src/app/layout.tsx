@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
 import localFont from "next/font/local";
 import "./globals.css";
 
 import Footer from "./components/footer";
 import DesktopHeader from "./components/header/desktop";
 import Provider from "./components/provider";
-
-import { DarkModeProvider } from "./contexts/dark-mode/dark-mode-context";
 
 const meanKorean = localFont({
   src: "../fonts/mean_korean.ttf",
@@ -29,26 +28,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function() {
-                const mode = localStorage.getItem("mode");
-                if (mode === "dark") {
-                  document.documentElement.classList.add("dark");
-                }
-            })();`,
-          }}
-        />
+        <script />
       </head>
 
       <body className={`${meanKorean.className} antialiased`}>
-        <DarkModeProvider>
+        <ThemeProvider attribute="class">
           <Provider>
             <DesktopHeader />
             {children}
             <Footer />
           </Provider>
-        </DarkModeProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

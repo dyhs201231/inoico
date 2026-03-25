@@ -1,4 +1,4 @@
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import Image from "next/image";
 
 export default function SearchLoading({
@@ -8,14 +8,18 @@ export default function SearchLoading({
   isLoading: boolean;
   debouncedSearchValue: string;
 }) {
-  const { isDarkMode } = useDarkMode();
+  const { isDark, mounted } = useResolvedTheme();
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     isLoading &&
     debouncedSearchValue.length > 0 && (
       <div className="row center relative h-full gap-5">
         <Image
-          src={isDarkMode ? "/images/dark_ver_note4.png" : "/images/note4.png"}
+          src={isDark ? "/images/dark_ver_note4.png" : "/images/note4.png"}
           alt="note"
           width={30}
           height={10}
@@ -24,7 +28,7 @@ export default function SearchLoading({
         />
 
         <Image
-          src={isDarkMode ? "/images/dark_ver_note3.png" : "/images/note3.png"}
+          src={isDark ? "/images/dark_ver_note3.png" : "/images/note3.png"}
           alt="note"
           width={30}
           height={10}
@@ -33,7 +37,7 @@ export default function SearchLoading({
         />
 
         <Image
-          src={isDarkMode ? "/images/dark_ver_note2.png" : "/images/note2.png"}
+          src={isDark ? "/images/dark_ver_note2.png" : "/images/note2.png"}
           alt="note"
           width={18}
           height={9}
@@ -42,7 +46,7 @@ export default function SearchLoading({
         />
 
         <Image
-          src={isDarkMode ? "/images/dark_ver_note1.png" : "/images/note1.png"}
+          src={isDark ? "/images/dark_ver_note1.png" : "/images/note1.png"}
           alt="note"
           width={12}
           height={9}

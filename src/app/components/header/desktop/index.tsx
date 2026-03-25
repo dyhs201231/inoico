@@ -1,22 +1,27 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
-
-import useDarkMode from "@/app/hooks/use-darkmode";
+import { useEffect, useState } from "react";
 
 export default function DesktopHeader() {
+  const { theme, setTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
   const isSearchResultPage = pathname === "/search-result";
+  const [mounted, setMounted] = useState(false);
 
-  const [mode, setMode] = useState(false);
-  const { isDarkMode, onDarkMode } = useDarkMode();
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
 
   const handleMode = () => {
-    setMode(!mode);
-    onDarkMode(!mode);
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
@@ -25,7 +30,7 @@ export default function DesktopHeader() {
         <div onClick={() => router.push("/")}>
           <Image
             src={
-              isDarkMode
+              theme === "dark"
                 ? "/images/dark_ver_small_logo.png"
                 : "/images/small_logo.png"
             }
@@ -39,13 +44,15 @@ export default function DesktopHeader() {
       )}
 
       <div
-        className={`rounded-full p-[13px] max-md:p-3 ${isDarkMode ? "" : "bg-gray-300"}`}
+        className={`rounded-full p-[13px] max-md:p-3 ${theme === "dark" ? "" : "bg-gray-300"}`}
         onClick={handleMode}
       >
         <div className="relative h-5 w-5 max-md:h-4 max-md:w-4">
           <Image
-            src={isDarkMode ? "/icons/lightmode.svg" : "/icons/darkmode.svg"}
-            alt={isDarkMode ? "dark mode" : "light mode"}
+            src={
+              theme === "dark" ? "/icons/lightmode.svg" : "/icons/darkmode.svg"
+            }
+            alt={theme === "dark" ? "dark mode" : "light mode"}
             fill
           />
         </div>
