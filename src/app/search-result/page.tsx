@@ -1,39 +1,36 @@
 import { redirect } from "next/navigation";
-import { getGeniusSearch } from "../apis/genius";
 import ResultServer from "../components/result-server";
 
-import { SongInfoProps } from "../types/result";
+import { getSpotifySongInfo } from "../lib/spotify";
+import { SearchResultPageParams } from "../types/search";
 
 export default async function SearchResultPage({
   searchParams,
 }: {
-  searchParams: Promise<{
-    title: string;
-    artist: string;
-    release_date?: string;
-  }>;
+  searchParams: Promise<SearchResultPageParams>;
 }) {
-  const { title, artist, release_date } = await searchParams;
+  const { title, artist, spotify_id, isrc, release_date } = await searchParams;
+
+  if (!spotify_id && (!title || !artist)) {
+    redirect("/search-no-result");
+  }
+
   try {
-    const song = await getGeniusSearch(`${title} ${artist}`);
+    const song = await getSpotifySongInfo({
+      title,
+      artist,
+      spotifyId: spotify_id,
+      isrc,
+      releaseDate: release_date,
+    });
 
-    if (song[0].result.release_date_components === null && release_date) {
-      const [year, month, day] = release_date.split("-").map(Number);
-
-      (song[0].result as unknown as SongInfoProps).release_date_components = {
-        year,
-        month,
-        day,
-      };
-    }
-
-    if (!song?.[0]?.result) {
+    if (!song) {
       redirect("/search-no-result");
     }
 
     return (
       <div className="center flex min-h-screen w-full min-w-0">
-        <ResultServer song={song[0].result} />
+        <ResultServer song={song} />
       </div>
     );
   } catch {

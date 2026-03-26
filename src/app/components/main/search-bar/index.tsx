@@ -6,6 +6,7 @@ import Listening from "../listening";
 import SearchBarButton from "../search-bar-button";
 
 import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
+import { buildSearchResultUrl } from "@/app/lib/build-search-result-url";
 import { SearchResult } from "@/app/types/search";
 
 export default function SearchBar({
@@ -46,10 +47,15 @@ export default function SearchBar({
     setIsFocused(true);
 
     if (searchResults && searchResults.length > 0) {
-      const { title, artist_names } = searchResults[0]?.result;
+      const { title, artist_names, spotify_id, isrc } = searchResults[0]?.result;
 
       router.push(
-        `/search-result?title=${encodeURIComponent(title)}&artist=${encodeURIComponent(artist_names as string)}`
+        buildSearchResultUrl({
+          title,
+          artist: artist_names,
+          spotifyId: spotify_id,
+          isrc,
+        })
       );
     }
   };

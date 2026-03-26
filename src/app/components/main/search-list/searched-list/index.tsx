@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
+import { buildSearchResultUrl } from "@/app/lib/build-search-result-url";
 import { SearchResult } from "@/app/types/search";
 
 export default function SearchedList({
@@ -16,7 +17,12 @@ export default function SearchedList({
 
   const handleClick = (song: SearchResult) => {
     router.push(
-      `/search-result?title=${song.result.title}&artist=${song.result.artist_names}`
+      buildSearchResultUrl({
+        title: song.result.title,
+        artist: song.result.artist_names,
+        spotifyId: song.result.spotify_id,
+        isrc: song.result.isrc,
+      })
     );
 
     const songHistory = JSON.parse(
@@ -52,6 +58,7 @@ export default function SearchedList({
               alt="song art"
               fill
               className="object-cover"
+              sizes="48px"
             />
           </div>
 

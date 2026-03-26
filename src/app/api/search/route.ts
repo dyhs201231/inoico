@@ -1,27 +1,24 @@
-import axios from "axios";
 import { NextRequest, NextResponse } from "next/server";
+import { getSpotifySearchResults } from "@/app/lib/spotify";
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const query = searchParams.get("q");
+    const query = searchParams.get("q")?.trim();
 
-    const geniusResponse = await axios.get(
-      `${process.env.NEXT_PUBLIC_GENIUS_API_URL!}/search?q=${query}`,
-      {
-        headers: {
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_GENIUS_API_KEY!}`,
+    if (!query) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "검색어가 비어 있습니다.",
         },
-      }
-    );
+        { status: 400 }
+      );
+    }
 
-    const filteredResponse = geniusResponse.data.response.hits.filter(
-      (song: any) =>
-        !song.result.title.includes("(Romanized)") &&
-        !song.result.title.includes("(English Translation)")
-    );
+    const searchResults = await getSpotifySearchResults(query);
 
-    if (filteredResponse.length === 0) {
+    if (searchResults.length === 0) {
       return NextResponse.json(
         {
           success: false,
@@ -31,12 +28,10 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    return NextResponse.json(filteredResponse, {
+    return NextResponse.json(searchResults, {
       status: 200,
     });
   } catch (error) {
-    console.error("Search API 에러:", error);
-
     return NextResponse.json(
       {
         success: false,

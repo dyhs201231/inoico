@@ -13,12 +13,14 @@ export default function SongInfo({ songData }: { songData: SongInfoProps }) {
 
         <div className="">artist: {songData.artist_names}</div>
 
-        <div className="">
-          발매일 {songData.release_date_components.year}.
-          {songData.release_date_components.month < 10 && "0"}
-          {songData.release_date_components.month}.
-          {songData.release_date_components.day}.
-        </div>
+        {songData.release_date_components && (
+          <div className="">
+            발매일 {songData.release_date_components.year}.
+            {songData.release_date_components.month < 10 && "0"}
+            {songData.release_date_components.month}.
+            {songData.release_date_components.day}.
+          </div>
+        )}
       </div>
     </div>
   );

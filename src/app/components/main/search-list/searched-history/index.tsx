@@ -1,4 +1,6 @@
 import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
+import { buildSearchResultUrl } from "@/app/lib/build-search-result-url";
+import { SearchResult } from "@/app/types/search";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,7 +11,7 @@ export default function SearchedHistory({
   debouncedSearchValue: string;
 }) {
   const router = useRouter();
-  const [songHistory, setSongHistory] = useState<any[]>([]);
+  const [songHistory, setSongHistory] = useState<SearchResult[]>([]);
   const { isDark, mounted } = useResolvedTheme();
 
   useEffect(() => {
@@ -19,9 +21,14 @@ export default function SearchedHistory({
     }
   }, []);
 
-  const handleClick = (song: any) => {
+  const handleClick = (song: SearchResult) => {
     router.push(
-      `/search-result?title=${song.result.title}&artist=${song.result.artist_names}`
+      buildSearchResultUrl({
+        title: song.result.title,
+        artist: song.result.artist_names,
+        spotifyId: song.result.spotify_id,
+        isrc: song.result.isrc,
+      })
     );
   };
 
@@ -50,7 +57,7 @@ export default function SearchedHistory({
 
       {debouncedSearchValue.length === 0 &&
         songHistory.length > 0 &&
-        songHistory.map((song: any, index: number) => (
+        songHistory.map((song: SearchResult, index: number) => (
           <div key={index} className="col w-full">
             <div
               className="row cursor-pointer items-center justify-between"

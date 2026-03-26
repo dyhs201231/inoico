@@ -7,7 +7,7 @@ import SearchBar from "./search-bar";
 import SearchList from "./search-list";
 
 import useIdentify from "@/app/hooks/mutations/use-identify";
-import { useGetGeniusSearch } from "@/app/hooks/queries/use-get-genius-search";
+import { useGetSongSearch } from "@/app/hooks/queries/use-get-song-search";
 import { useDebounce } from "@/app/hooks/use-debounce";
 import MobileInfo from "./mobile-info";
 
@@ -15,8 +15,8 @@ export default function Main() {
   const [isFocused, setIsFocused] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
-  const debouncedSearchValue = useDebounce(searchValue, 300);
-  const searchQuery = useGetGeniusSearch(debouncedSearchValue);
+  const debouncedSearchValue = useDebounce(searchValue, 1000);
+  const searchQuery = useGetSongSearch(debouncedSearchValue);
   const { startRecording, isLoading } = useIdentify();
 
   return (
@@ -30,7 +30,7 @@ export default function Main() {
           setIsFocused={setIsFocused}
           searchValue={searchValue}
           setSearchValue={setSearchValue}
-          searchResults={searchQuery.data}
+          searchResults={searchQuery.data || []}
           startRecording={startRecording}
         />
 
