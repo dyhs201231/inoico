@@ -1,1 +1,1 @@
-# inoico ☕️☕️
+# inoico ☕️
