@@ -20,7 +20,7 @@ export default function useIdentify() {
     onSuccess: (data: SongInfo) => {
       if (data.title && data.artist) {
         const title = encodeURIComponent(data.title);
-        const artist = encodeURIComponent(data.artist);
+        const artist = encodeURIComponent(data.artist.replace(/\(.*?\)/g, ""));
         const url = `/search-result?title=${title}&artist=${artist}${
           data.release_date && `&release_date=${data.release_date}`
         }`;

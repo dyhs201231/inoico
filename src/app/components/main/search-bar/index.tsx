@@ -5,31 +5,32 @@ import { useRef, useState } from "react";
 import Listening from "../listening";
 import SearchBarButton from "../search-bar-button";
 
-import useIdentify from "@/app/hooks/mutations/use-identify";
 import { useResolvedTheme } from "@/app/hooks/use-resolved-theme";
 import { SearchResult } from "@/app/types/search";
 
 export default function SearchBar({
   isFocused,
+  isLoading,
   searchValue,
   searchResults,
   setIsFocused,
   setSearchValue,
+  startRecording,
 }: {
   isFocused: boolean;
+  isLoading: boolean;
   searchValue: string;
   searchResults: SearchResult[];
   setIsFocused: (isFocused: boolean) => void;
   setSearchValue: (searchValue: string) => void;
+  startRecording: () => void;
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [showTooltip, setShowTooltip] = useState(false);
-
-  const { startRecording, isLoading } = useIdentify();
   const { isDark, mounted } = useResolvedTheme();
 
-  const handleImageClick = () => {
+  const handleInputClick = () => {
     inputRef.current?.focus();
     setShowTooltip(false);
   };
@@ -66,7 +67,7 @@ export default function SearchBar({
           className="relative mx-auto w-full max-w-[1000px] cursor-pointer max-lg:w-[615px] max-md:w-[400px] max-sm:w-[350px]"
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
-          onClick={handleImageClick}
+          onClick={handleInputClick}
         >
           <>
             {/* 기존 */}
@@ -80,7 +81,7 @@ export default function SearchBar({
               width={1000}
               height={100}
               className="h-auto w-full cursor-pointer max-lg:hidden"
-              onClick={handleImageClick}
+              onClick={handleInputClick}
               priority
             />
 
@@ -95,7 +96,7 @@ export default function SearchBar({
               width={615}
               height={61}
               className="hidden h-auto w-full cursor-pointer md:block lg:hidden"
-              onClick={handleImageClick}
+              onClick={handleInputClick}
               priority
             />
 
@@ -110,7 +111,7 @@ export default function SearchBar({
               width={500}
               height={50}
               className="hidden h-auto w-full cursor-pointer sm:block md:hidden"
-              onClick={handleImageClick}
+              onClick={handleInputClick}
               priority
             />
 
@@ -125,7 +126,7 @@ export default function SearchBar({
               width={350}
               height={30}
               className="cursor-pointer sm:hidden"
-              onClick={handleImageClick}
+              onClick={handleInputClick}
               priority
             />
           </>
