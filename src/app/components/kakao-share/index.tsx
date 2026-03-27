@@ -14,12 +14,16 @@ const KakaoShare = ({
   iconOnly?: boolean;
 }) => {
   const handleShareKakao = async () => {
+    const resolvedImageUrl = imageUrl.startsWith("/")
+      ? new URL(imageUrl, window.location.origin).toString()
+      : imageUrl;
+
     window.Kakao.Share.sendDefault({
       objectType: "feed",
       content: {
         title: "inoico - 이 노래 이 커피",
         description: `${title} - ${artist}`,
-        imageUrl,
+        imageUrl: resolvedImageUrl,
         link: {
           mobileWebUrl: window.location.href,
           webUrl: window.location.href,

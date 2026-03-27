@@ -17,7 +17,7 @@ export default function SearchList({
   searchValue: string;
   searchQuery: UseQueryResult<SearchResult[], Error>;
 }) {
-  const debouncedSearchValue = useDebounce(searchValue, 300);
+  const debouncedSearchValue = useDebounce(searchValue, 1000);
   const { data: searchedList, isLoading, isSuccess, isError } = searchQuery;
   const { isDark, mounted } = useResolvedTheme();
 

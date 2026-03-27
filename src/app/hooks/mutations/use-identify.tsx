@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { identifyAudio } from "@/app/apis/acrcloud";
+import { buildSearchResultUrl } from "@/app/lib/build-search-result-url";
 
 import { SongInfo } from "@/app/types/search-audio";
 
@@ -19,11 +20,12 @@ export default function useIdentify() {
     mutationFn: identifyAudio,
     onSuccess: (data: SongInfo) => {
       if (data.title && data.artist) {
-        const title = encodeURIComponent(data.title);
-        const artist = encodeURIComponent(data.artist.replace(/\(.*?\)/g, ""));
-        const url = `/search-result?title=${title}&artist=${artist}${
-          data.release_date && `&release_date=${data.release_date}`
-        }`;
+        const url = buildSearchResultUrl({
+          title: data.title,
+          artist: data.artist.replace(/\(.*?\)/g, "").trim(),
+          isrc: data.isrc,
+          releaseDate: data.release_date,
+        });
 
         router.push(url);
       }
@@ -53,6 +55,7 @@ export default function useIdentify() {
 
   const startRecording = async () => {
     setIsLoading(true);
+    audioChunksRef.current = [];
 
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     streamRef.current = stream;
