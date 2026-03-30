@@ -10,6 +10,7 @@ import { SongInfo } from "@/app/types/search-audio";
 export default function useIdentify() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -32,6 +33,7 @@ export default function useIdentify() {
     },
     onError: () => {
       router.push("/search-no-result?type=audio");
+      setIsError(true);
       setIsLoading(false);
     },
   });
@@ -84,5 +86,5 @@ export default function useIdentify() {
     }, 5000);
   };
 
-  return { startRecording, isLoading };
+  return { startRecording, isLoading, isError };
 }
